@@ -4,10 +4,7 @@ import com.alibaba.fastjson2.support.spring6.http.converter.FastJsonHttpMessageC
 import org.apache.ibatis.datasource.pooled.PooledDataSource;
 import org.mybatis.spring.SqlSessionFactoryBean;
 import org.mybatis.spring.annotation.MapperScan;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.ComponentScan;
-import org.springframework.context.annotation.ComponentScans;
-import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.*;
 import org.springframework.http.converter.HttpMessageConverter;
 import org.springframework.web.servlet.config.annotation.DefaultServletHandlerConfigurer;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
@@ -22,6 +19,7 @@ import javax.sql.DataSource;
 import java.util.List;
 
 @Configuration
+@PropertySource("classpath:application.properties")
 @EnableWebMvc   //快速配置SpringMvc注解，如果不添加此注解会导致后续无法通过实现WebMvcConfigurer接口进行自定义配置
 @ComponentScans({
         @ComponentScan("com.example.controller"),
@@ -77,7 +75,7 @@ public class WebConfiguration implements WebMvcConfigurer {
     @Bean
     public DataSource dataSource() {
         return new PooledDataSource("com.mysql.cj.jdbc.Driver",
-                "jdbc:mysql://localhost:3306/book", "root", "123456");
+                "jdbc:mysql://localhost:3306/shop", "root", "123456");
     }
 
     @Bean

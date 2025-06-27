@@ -1,0 +1,10 @@
+package com.example.mapper;
+
+import com.example.entity.Account;
+import org.apache.ibatis.annotations.Param;
+import org.apache.ibatis.annotations.Select;
+
+public interface LoginMapper {
+    @Select("select * from Account where email = #{email} and password = #{password}")
+    Account login(@Param("email") String email, @Param("password") String password);
+}
