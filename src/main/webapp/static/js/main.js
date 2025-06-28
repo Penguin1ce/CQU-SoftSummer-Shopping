@@ -17,10 +17,8 @@ function login() {
         password: password
     }).then(({data}) => {
         if (data.success) {
-            alert('登录成功！');
-            // 可选：跳转到主页或用户中心
+            // 跳转到主页或用户中心
             window.location.href = '/shopping/home';
-            alert('登录成功')
         } else {
             alert('登录失败：' + (data.message || '请检查邮箱和密码'));
         }
