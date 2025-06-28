@@ -12,17 +12,17 @@ import java.util.Map;
 
 @Slf4j
 @Controller
-public class HelloController {
+public class LoginController {
 
     LoginService loginService;
 
-    HelloController(LoginService loginService) {
+    LoginController(LoginService loginService) {
         this.loginService = loginService;
     }
 
     @GetMapping("/login")
     public ModelAndView login() {
-        log.info("login");
+        log.info("访问login");
         return new ModelAndView("login");
     }
 

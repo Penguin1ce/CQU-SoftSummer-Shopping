@@ -7,7 +7,6 @@ import org.springframework.stereotype.Component;
 
 @Getter
 @Setter
-@Component
 @Accessors(chain = true)
 public class User {
     String uid;

@@ -15,17 +15,50 @@ function login() {
     axios.post('/shopping/login', {
         email: email,
         password: password
-    }).then(({ data }) => {
+    }).then(({data}) => {
         if (data.success) {
             alert('登录成功！');
             // 可选：跳转到主页或用户中心
-            //window.location.href = '/shopping/home';
+            window.location.href = '/shopping/home';
             alert('登录成功')
         } else {
             alert('登录失败：' + (data.message || '请检查邮箱和密码'));
         }
     }).catch(error => {
         console.error('登录请求失败:', error);
+        alert('服务器错误，请稍后再试。');
+    });
+}
+
+function register() {
+    // 获取所有输入框
+    const inputs = document.querySelectorAll('.ad-auth-form .ad-input');
+
+    // 第一个是姓名，第二个是邮箱，第三个是密码
+    const name = inputs[0].value.trim();
+    const email = inputs[1].value.trim();
+    const password = inputs[2].value.trim();
+
+    // 简单校验
+    if (!name || !email || !password) {
+        alert("请填写姓名、邮箱和密码！");
+        return;
+    }
+
+    axios.post('/shopping/register', {
+        name: name,
+        email: email,
+        password: password
+    }).then(({data}) => {
+        if (data.success) {
+            alert('注册成功！');
+            // 注册成功后跳转到登录页
+            window.location.href = '/shopping/login';
+        } else {
+            alert('注册失败：' + (data.message || '请检查输入'));
+        }
+    }).catch(error => {
+        console.error('注册请求失败:', error);
         alert('服务器错误，请稍后再试。');
     });
 }
