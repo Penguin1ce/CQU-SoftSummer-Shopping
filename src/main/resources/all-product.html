@@ -36,7 +36,7 @@
 <!-- Main Body -->
 <div class="page-wrapper">
     <!-- Header Start -->
-    <div th:replace="header.html::title"></div>
+    <div th:replace="~{header.html::title}"></div>
     <!-- Sidebar Start -->
     <div th:replace="~{header.html::sidebar}"></div>
     <!-- Container Start -->
@@ -52,7 +52,7 @@
                         <div class="breadcrumb-list">
                             <ul>
                                 <li class="breadcrumb-link">
-                                    <a href="javascript:void(0);"><i class="fas fa-home mr-2"></i>Dashboard</a>
+                                    <a href="/shopping/home"><i class="fas fa-home mr-2"></i>淘宝网</a>
                                 </li>
                                 <li class="breadcrumb-link active">All Product</li>
                             </ul>
@@ -65,7 +65,7 @@
                 <div class="col-xl-3 col-lg-4 col-md-4 col-sm-12">
                     <div class="int-blog-sidebar">
                         <div class="int-sidebar-box">
-                            <h4>search</h4>
+                            <h4>搜索商品</h4>
                             <div class="int-search-btn">
                                 <div class="input-group">
                                     <input type="text" placeholder="Search...">
@@ -87,153 +87,6 @@
                             </div>
                         </div>
 
-                        <div class="int-sidebar-box recent-blog-one">
-                            <h4>category</h4>
-                            <div class="int-blog-category-mini">
-                                <ul>
-                                    <li><a href="javascript:;">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="12px" height="8px">
-                                            <path fill-rule="evenodd" fill=" "
-                                                  d="M0.038,4.720 L6.164,4.710 C6.558,4.710 6.878,4.392 6.878,3.999 L6.878,2.016 L9.967,3.999 L5.777,6.688 C5.445,6.901 5.349,7.342 5.563,7.673 C5.777,8.004 6.219,8.099 6.551,7.886 L11.673,4.597 C11.877,4.466 12.000,4.241 12.000,3.999 C12.000,3.756 11.877,3.531 11.673,3.400 L6.551,0.112 C6.331,-0.030 6.051,-0.040 5.822,0.085 C5.592,0.210 5.449,0.449 5.449,0.710 L5.449,3.286 L0.000,3.286 "></path>
-                                        </svg>
-                                        Tables </a><span>201</span></li>
-                                    <li><a href="javascript:;">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="12px" height="8px">
-                                            <path fill-rule="evenodd" fill=" "
-                                                  d="M0.038,4.720 L6.164,4.710 C6.558,4.710 6.878,4.392 6.878,3.999 L6.878,2.016 L9.967,3.999 L5.777,6.688 C5.445,6.901 5.349,7.342 5.563,7.673 C5.777,8.004 6.219,8.099 6.551,7.886 L11.673,4.597 C11.877,4.466 12.000,4.241 12.000,3.999 C12.000,3.756 11.877,3.531 11.673,3.400 L6.551,0.112 C6.331,-0.030 6.051,-0.040 5.822,0.085 C5.592,0.210 5.449,0.449 5.449,0.710 L5.449,3.286 L0.000,3.286 "></path>
-                                        </svg>
-                                        Sofas & Chairs </a><span>389</span></li>
-                                    <li><a href="javascript:;">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="12px" height="8px">
-                                            <path fill-rule="evenodd" fill=" "
-                                                  d="M0.038,4.720 L6.164,4.710 C6.558,4.710 6.878,4.392 6.878,3.999 L6.878,2.016 L9.967,3.999 L5.777,6.688 C5.445,6.901 5.349,7.342 5.563,7.673 C5.777,8.004 6.219,8.099 6.551,7.886 L11.673,4.597 C11.877,4.466 12.000,4.241 12.000,3.999 C12.000,3.756 11.877,3.531 11.673,3.400 L6.551,0.112 C6.331,-0.030 6.051,-0.040 5.822,0.085 C5.592,0.210 5.449,0.449 5.449,0.710 L5.449,3.286 L0.000,3.286 "></path>
-                                        </svg>
-                                        Wood Sofa </a><span>564</span></li>
-                                    <li><a href="javascript:;">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="12px" height="8px">
-                                            <path fill-rule="evenodd" fill=" "
-                                                  d="M0.038,4.720 L6.164,4.710 C6.558,4.710 6.878,4.392 6.878,3.999 L6.878,2.016 L9.967,3.999 L5.777,6.688 C5.445,6.901 5.349,7.342 5.563,7.673 C5.777,8.004 6.219,8.099 6.551,7.886 L11.673,4.597 C11.877,4.466 12.000,4.241 12.000,3.999 C12.000,3.756 11.877,3.531 11.673,3.400 L6.551,0.112 C6.331,-0.030 6.051,-0.040 5.822,0.085 C5.592,0.210 5.449,0.449 5.449,0.710 L5.449,3.286 L0.000,3.286 "></path>
-                                        </svg>
-                                        Decoration </a><span>59</span></li>
-                                    <li><a href="javascript:;">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="12px" height="8px">
-                                            <path fill-rule="evenodd" fill=" "
-                                                  d="M0.038,4.720 L6.164,4.710 C6.558,4.710 6.878,4.392 6.878,3.999 L6.878,2.016 L9.967,3.999 L5.777,6.688 C5.445,6.901 5.349,7.342 5.563,7.673 C5.777,8.004 6.219,8.099 6.551,7.886 L11.673,4.597 C11.877,4.466 12.000,4.241 12.000,3.999 C12.000,3.756 11.877,3.531 11.673,3.400 L6.551,0.112 C6.331,-0.030 6.051,-0.040 5.822,0.085 C5.592,0.210 5.449,0.449 5.449,0.710 L5.449,3.286 L0.000,3.286 "></path>
-                                        </svg>
-                                        Celling Light </a><span>965</span></li>
-                                    <li><a href="javascript:;">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="12px" height="8px">
-                                            <path fill-rule="evenodd" fill=" "
-                                                  d="M0.038,4.720 L6.164,4.710 C6.558,4.710 6.878,4.392 6.878,3.999 L6.878,2.016 L9.967,3.999 L5.777,6.688 C5.445,6.901 5.349,7.342 5.563,7.673 C5.777,8.004 6.219,8.099 6.551,7.886 L11.673,4.597 C11.877,4.466 12.000,4.241 12.000,3.999 C12.000,3.756 11.877,3.531 11.673,3.400 L6.551,0.112 C6.331,-0.030 6.051,-0.040 5.822,0.085 C5.592,0.210 5.449,0.449 5.449,0.710 L5.449,3.286 L0.000,3.286 "></path>
-                                        </svg>
-                                        Outdoor Furniture </a><span>653</span></li>
-                                    <li><a href="javascript:;">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="12px" height="8px">
-                                            <path fill-rule="evenodd" fill=" "
-                                                  d="M0.038,4.720 L6.164,4.710 C6.558,4.710 6.878,4.392 6.878,3.999 L6.878,2.016 L9.967,3.999 L5.777,6.688 C5.445,6.901 5.349,7.342 5.563,7.673 C5.777,8.004 6.219,8.099 6.551,7.886 L11.673,4.597 C11.877,4.466 12.000,4.241 12.000,3.999 C12.000,3.756 11.877,3.531 11.673,3.400 L6.551,0.112 C6.331,-0.030 6.051,-0.040 5.822,0.085 C5.592,0.210 5.449,0.449 5.449,0.710 L5.449,3.286 L0.000,3.286 "></path>
-                                        </svg>
-                                        Hallway </a><span>201</span></li>
-                                    <li><a href="javascript:;">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="12px" height="8px">
-                                            <path fill-rule="evenodd" fill=" "
-                                                  d="M0.038,4.720 L6.164,4.710 C6.558,4.710 6.878,4.392 6.878,3.999 L6.878,2.016 L9.967,3.999 L5.777,6.688 C5.445,6.901 5.349,7.342 5.563,7.673 C5.777,8.004 6.219,8.099 6.551,7.886 L11.673,4.597 C11.877,4.466 12.000,4.241 12.000,3.999 C12.000,3.756 11.877,3.531 11.673,3.400 L6.551,0.112 C6.331,-0.030 6.051,-0.040 5.822,0.085 C5.592,0.210 5.449,0.449 5.449,0.710 L5.449,3.286 L0.000,3.286 "></path>
-                                        </svg>
-                                        Hallway </a><span>201</span></li>
-                                    <li><a href="javascript:;">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="12px" height="8px">
-                                            <path fill-rule="evenodd" fill=" "
-                                                  d="M0.038,4.720 L6.164,4.710 C6.558,4.710 6.878,4.392 6.878,3.999 L6.878,2.016 L9.967,3.999 L5.777,6.688 C5.445,6.901 5.349,7.342 5.563,7.673 C5.777,8.004 6.219,8.099 6.551,7.886 L11.673,4.597 C11.877,4.466 12.000,4.241 12.000,3.999 C12.000,3.756 11.877,3.531 11.673,3.400 L6.551,0.112 C6.331,-0.030 6.051,-0.040 5.822,0.085 C5.592,0.210 5.449,0.449 5.449,0.710 L5.449,3.286 L0.000,3.286 "></path>
-                                        </svg>
-                                        Office Furniture </a><span>560</span></li>
-                                    <li><a href="javascript:;">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="12px" height="8px">
-                                            <path fill-rule="evenodd" fill=" "
-                                                  d="M0.038,4.720 L6.164,4.710 C6.558,4.710 6.878,4.392 6.878,3.999 L6.878,2.016 L9.967,3.999 L5.777,6.688 C5.445,6.901 5.349,7.342 5.563,7.673 C5.777,8.004 6.219,8.099 6.551,7.886 L11.673,4.597 C11.877,4.466 12.000,4.241 12.000,3.999 C12.000,3.756 11.877,3.531 11.673,3.400 L6.551,0.112 C6.331,-0.030 6.051,-0.040 5.822,0.085 C5.592,0.210 5.449,0.449 5.449,0.710 L5.449,3.286 L0.000,3.286 "></path>
-                                        </svg>
-                                        Home Electronics </a><span>56</span></li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="int-sidebar-box">
-                            <h4>Filter Price</h4>
-                            <div class="int-blog-category-mini">
-                                <div class="range-slider">
-                                    <div class="price-range"><p><span id="amount"></span></p></div>
-                                    <div id="slider-range"
-                                         class="ui-slider ui-corner-all ui-slider-horizontal ui-widget ui-widget-content">
-                                        <div class="ui-slider-range ui-corner-all ui-widget-header">
-                                        </div>
-                                        <span tabindex="0" class="ui-slider-handle ui-corner-all ui-state-default">
-										</span><span tabindex="0"
-                                                     class="ui-slider-handle ui-corner-all ui-state-default"></span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="int-sidebar-box">
-                            <h4>Discount</h4>
-                            <div class="int-blog-category-mini">
-                                <ul>
-                                    <li>
-                                        <div class="int-checkbox">
-                                            <input type="checkbox" id="auth_remember" name="remember" value="1">
-                                            <label for="auth_remember">Less than 20%</label>
-                                        </div>
-                                        <span>12</span></li>
-                                    <li>
-                                        <div class="int-checkbox">
-                                            <input type="checkbox" id="auth_remember2" name="remember" value="1">
-                                            <label for="auth_remember2">10% or More</label>
-                                        </div>
-                                        <span>18</span></li>
-                                    <li>
-                                        <div class="int-checkbox">
-                                            <input type="checkbox" id="auth_remember21" name="remember" value="1">
-                                            <label for="auth_remember21">20% or More</label>
-                                        </div>
-                                        <span>16</span></li>
-                                    <li>
-                                        <div class="int-checkbox">
-                                            <input type="checkbox" id="auth_remember3" name="remember" value="1">
-                                            <label for="auth_remember3">30% or More</label>
-                                        </div>
-                                        <span>156</span></li>
-                                    <li>
-                                        <div class="int-checkbox">
-                                            <input type="checkbox" id="auth_remember4" name="remember" value="1">
-                                            <label for="auth_remember4">50% or More</label>
-                                        </div>
-                                        <span>260</span></li>
-                                    <li>
-                                        <div class="int-checkbox">
-                                            <input type="checkbox" id="auth_remember5" name="remember" value="1">
-                                            <label for="auth_remember5">70% or More</label>
-                                        </div>
-                                        <span>96</span></li>
-                                    <li>
-                                        <div class="int-checkbox">
-                                            <input type="checkbox" id="auth_remember6" name="remember" value="1">
-                                            <label for="auth_remember6">80% or More</label>
-                                        </div>
-                                        <span>14</span></li>
-                                    <li>
-                                        <div class="int-checkbox">
-                                            <input type="checkbox" id="auth_remember7" name="remember" value="1">
-                                            <label for="auth_remember7">75% or More</label>
-                                        </div>
-                                        <span>44</span></li>
-                                    <li>
-                                        <div class="int-checkbox">
-                                            <input type="checkbox" id="auth_remember8" name="remember" value="1">
-                                            <label for="auth_remember8">95% or More</label>
-                                        </div>
-                                        <span>55</span></li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="int-sidebar-box recent-blog-one">
-                            <img src="static/picture/thumb1.png" class="img-fluid" alt="Image">
-                        </div>
                     </div>
                 </div>
                 <div class="col-xl-9 col-lg-8 col-md-8 col-sm-12">
@@ -243,7 +96,6 @@
                                 <div class="product-grid">
                                     <div class="product-item">
                                         <img src="static/picture/p1.png" alt="product-img">
-                                        <div class="product-overlay"><h4>sale</h4></div>
                                         <div class="product-ovr-links">
                                             <ul>
                                                 <li>
@@ -867,8 +719,7 @@
                 </div>
             </div>
             <div class="ad-footer-btm">
-                <p>Copyright &copy; 2021.Company name All rights reserved.<a target="_blank"
-                                                                             href="https://sc.chinaz.com/moban/">&#x7F51;&#x9875;&#x6A21;&#x677F;</a>
+                <p>Copyright &copy; 2021.CQU All rights reserved.<a target="_blank">&#x7F51;&#x9875;&#x6A21;&#x677F;</a>
                 </p>
             </div>
         </div>

@@ -10,6 +10,20 @@ import org.springframework.web.bind.annotation.RequestMapping;
 public class ProductController {
     @RequestMapping("/product")
     public String product() {
-        return "all-product";
+        return "test-all";
+    }
+
+    @RequestMapping("/wanted")
+    public String wanted() {
+        return "wishlist";
+    }
+
+    @RequestMapping("/orders")
+    public String orders() {
+        return "orders";
+    }
+    @RequestMapping("/profile")
+    public String profile() {
+        return "profile";
     }
 }
