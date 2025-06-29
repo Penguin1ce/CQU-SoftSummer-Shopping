@@ -15,17 +15,18 @@ public class ProductServiceImpl implements ProductService {
     private ProductMapper productMapper;
 
     @Override
-    public String getImgUrl(String productId) {
+    public String getImgUrl(int productId) {
         return productMapper.getUrlById(productId);
-    }
-
-    @Override
-    public Product getProductById(String productId) {
-        return productMapper.getProductById(productId);
     }
 
     @Override
     public List<Product> getProductList() {
         return productMapper.getProductList();
+    }
+
+
+    @Override
+    public Product getProductUrlByID(int productId) {
+        return  productMapper.getProductById(productId);
     }
 }

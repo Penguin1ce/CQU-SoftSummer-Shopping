@@ -5125,7 +5125,7 @@ body .note-toolbar.card-header button.note-btn:after {
     font-size: 14px;
 }
 .product-text-rs span {
-    text-decoration: line-through;
+    text-decoration: none;
     margin-right: 5px;
 }
 .ad-breadcrumb.ad-breadcrumb2 {

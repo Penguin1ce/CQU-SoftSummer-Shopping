@@ -8,7 +8,7 @@ import java.util.List;
 
 @Service
 public interface ProductService {
-    String getImgUrl(String productId);
-    Product getProductById(String productId);
+    String getImgUrl(int productId);
     List<Product> getProductList();
+    Product getProductUrlByID(int productId);
 }

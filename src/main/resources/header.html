@@ -6,7 +6,7 @@
     <div class="header-inner-wrapper">
         <div class="logo-wrapper">
             <a href="" class="admin-logo">
-                <img src="static/picture/奖品池.png" alt="" style="height: 150px;">
+                <img th:src="@{/static/picture/奖品池.png}" alt="" style="height: 150px;">
             </a>
         </div>
         <div class="header-right">
@@ -169,7 +169,7 @@
                 </div>
                 <div class="user-info-wrapper header-links">
                     <a href="javascript:void(0);" class="user-info">
-                        <img src="static/picture/user.jpg" alt="" class="user-img">
+                        <img th:src="@{/static/picture/user.jpg}" alt="" class="user-img">
                         <div class="blink-animation">
                             <span class="blink-circle"></span>
                             <span class="main-circle"></span>
@@ -219,26 +219,7 @@
                                 主界面
                             </span>
                 </a>
-                <ul class="sub-menu">
-                    <li>
-                        <a href="">
-                                    <span class="icon-dash">
-                                    </span>
-                            <span class="menu-text">
-                                        Admin
-                                    </span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="">
-                                    <span class="icon-dash">
-                                    </span>
-                            <span class="menu-text">
-                                        User
-                                    </span>
-                        </a>
-                    </li>
-                </ul>
+
             </li>
 
             <li>

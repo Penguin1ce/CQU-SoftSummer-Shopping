@@ -10,11 +10,25 @@ import java.util.List;
 public interface ProductMapper {
 
     @Select("select * from product where id = #{productId}")
-    Product getProductById(String productId);
+    Product getProductById(int productId);
 
-    @Select("select url from product_image where id = #{productId}")
-    String getUrlById(String productId);
+    @Select("select image_url from product where id = #{productId}")
+    String getUrlById(int productId);
 
-    @Select("select * from product")
+
+     /** 查询所有产品（含 imageUrl） */
+    @Select("""
+      SELECT
+        id,
+        sku,
+        name,
+        description,
+        price,
+        stock_quantity,
+        image_url,
+        created_at,
+        updated_at
+      FROM product
+      """)
     List<Product> getProductList();
 }

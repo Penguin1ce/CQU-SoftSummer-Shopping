@@ -1,16 +1,42 @@
 package com.example.controller.pages;
 
+import com.example.entity.Product;
+import com.example.service.ProductService;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
+import java.util.List;
 
 @Slf4j
 @Controller
-//@RequestMapping("/shopping")
 public class ProductController {
+    ProductService productService;
+    @Autowired
+    public ProductController(ProductService productService) {
+        this.productService = productService;
+    }
+
     @RequestMapping("/product")
-    public String product() {
+    public String product(@RequestParam(required = false) Long productId, Model model) {
+        if (productId == null) {
+            List<Product> productList = productService.getProductList();
+            model.addAttribute("products", productList);
+            return "test-all";
+        }
         return "test-all";
+    }
+
+    @RequestMapping("/product/{id}")
+    public String product(@PathVariable int id, Model model) {
+        Product product = productService.getProductUrlByID(id);
+        System.out.println(product);
+        model.addAttribute("product", product);
+        return "product-single";
     }
 
     @RequestMapping("/wanted")
