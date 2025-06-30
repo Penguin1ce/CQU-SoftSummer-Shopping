@@ -31,4 +31,7 @@ public interface ProductMapper {
       FROM product
       """)
     List<Product> getProductList();
+
+    @Select("select detail from product_detail where product_id = #{productId}")
+    String getDetailById(int productId);
 }

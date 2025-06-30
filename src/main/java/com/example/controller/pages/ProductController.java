@@ -16,6 +16,7 @@ import java.util.List;
 @Controller
 public class ProductController {
     ProductService productService;
+
     @Autowired
     public ProductController(ProductService productService) {
         this.productService = productService;
@@ -34,8 +35,10 @@ public class ProductController {
     @RequestMapping("/product/{id}")
     public String product(@PathVariable int id, Model model) {
         Product product = productService.getProductUrlByID(id);
+        String detail = productService.getDetailById(id);
         System.out.println(product);
         model.addAttribute("product", product);
+        model.addAttribute("detail", detail);
         return "product-single";
     }
 
@@ -48,6 +51,7 @@ public class ProductController {
     public String orders() {
         return "orders";
     }
+
     @RequestMapping("/profile")
     public String profile() {
         return "profile";

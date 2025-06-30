@@ -60,3 +60,27 @@ function register() {
         alert('服务器错误，请稍后再试。');
     });
 }
+
+function find(str) {
+    if (str == null || str == '') {
+        alert("查找错误")
+    }
+    alert("你好找到了" + str)
+    // 这里可以添加查找逻辑，比如跳转到搜索结果页面
+
+}
+
+function addToCart(productId, email, number) {
+    axios.post('/shopping/addToCart', {productId: productId, email: email, number: number})
+        .then(({data}) => {
+            if (data.success) {
+                alert('商品已添加到购物车！');
+            } else {
+                alert('添加失败：' + (data.message || '请稍后再试'));
+            }
+        })
+        .catch(error => {
+            console.error('添加到购物车失败:', error);
+            alert('服务器错误，请稍后再试。');
+        });
+}

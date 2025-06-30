@@ -11,4 +11,6 @@ public interface ProductService {
     String getImgUrl(int productId);
     List<Product> getProductList();
     Product getProductUrlByID(int productId);
+    //查询product_detail表
+    String getDetailById(int productId);
 }

@@ -36,7 +36,7 @@ public class LoginController {
         Account tem = loginService.login(email, password);
         if (tem != null) {
             System.out.println("查到账户: " + tem);
-            session.setAttribute("user", tem);
+            session.setAttribute("Account", tem);
             session.setMaxInactiveInterval(1800);
             log.info("查到账户: {}", tem);
         } else {

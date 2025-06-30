@@ -9,7 +9,7 @@ public class LoginInterceptor implements HandlerInterceptor {
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
         HttpSession session = request.getSession();
-        Object user = session.getAttribute("user");
+        Object user = session.getAttribute("Account");
         if (user == null) {
             // 未登录，重定向到登录页
             response.sendRedirect("/shopping/login");

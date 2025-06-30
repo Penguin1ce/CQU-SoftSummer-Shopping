@@ -27,6 +27,11 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public Product getProductUrlByID(int productId) {
-        return  productMapper.getProductById(productId);
+        return productMapper.getProductById(productId);
+    }
+
+    @Override
+    public String getDetailById(int productId) {
+        return productMapper.getDetailById(productId);
     }
 }
