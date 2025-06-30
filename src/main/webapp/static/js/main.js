@@ -103,3 +103,62 @@ function addOneToCart(aid, id) {
             alert('服务器错误，请稍后再试。');
         });
 }
+
+function updateQuantity(productId, delta, aid) {
+    if (!aid) {
+        alert("请先登录！");
+        return;
+    }
+    // 根据上面 input 的 id 拼接
+    const quantityInput = document.getElementById('quantityInput' + productId);
+    if (!quantityInput) {
+        console.warn("找不到输入框：quantityInput" + productId);
+        return;
+    }
+    // 读取并计算新数量
+    let current = parseInt(quantityInput.value) || 0;
+    let newQuantity = current + delta;
+    if (newQuantity < 1) {
+        alert("数量不能小于 1");
+        newQuantity = 1; // 保持最小为 1
+    }
+    // 发送更新请求
+    axios.post('/shopping/cart/update', {
+        aid: aid,
+        id: productId,
+        quantity: newQuantity
+    })
+        .then(({data}) => {
+            if (data.success) {
+                // 可选择直接更新 input 和小计，而不全页刷新：
+                //quantityInput.value = newQuantity;
+                location.reload(); // 如果你希望整页刷新
+            } else {
+                alert("更新失败：" + (data.message || "请稍后再试"));
+            }
+        })
+        .catch(error => {
+            console.error("更新购物车失败:", error);
+            alert("服务器错误，请稍后再试。");
+        });
+}
+
+function removeFromCart(productId, aid) {
+    if (!aid) {
+        alert("请先登录！");
+        return;
+    }
+    axios.post('/shopping/cart/remove', {aid: aid, id: productId})
+        .then(({data}) => {
+            if (data.success) {
+                alert('商品已从购物车中移除！');
+                location.reload(); // 刷新页面以更新购物车
+            } else {
+                alert('移除失败：' + (data.message || '请稍后再试'));
+            }
+        })
+        .catch(error => {
+            console.error('移除商品失败:', error);
+            alert('服务器错误，请稍后再试。');
+        });
+}

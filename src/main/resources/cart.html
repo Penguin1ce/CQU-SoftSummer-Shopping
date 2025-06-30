@@ -83,103 +83,56 @@
                                         </tr>
                                         </thead>
                                         <tbody>
-                                        <tr>
+                                        <tr th:each="item : ${cartItems}">
                                             <td>
                                                 <div class="img-chair">
-                                                    <img src="static/picture/product.png" alt=" ">
+                                                    <img th:src="@{|/static/picture/${item.product.image_url}|}"
+                                                         alt="商品图片">
                                                 </div>
                                             </td>
-                                            <td>Dining Chair</td>
-                                            <td>$86</td>
+                                            <td th:text="${item.product.name}">商品名称</td>
+                                            <td th:text="'¥' + ${item.product.price}">价格</td>
                                             <td>
                                                 <div class="int-table-quantity">
                                                     <div class="quantity-wrapper">
                                                         <div class="input-group">
-                                                            <span class="quantity-minus"> - </span>
-                                                            <input type="number" class="quantity" value="2">
-                                                            <span class="quantity-plus"> + </span>
+                                                            <span class="quantity-minus"
+                                                                  th:onclick="|updateQuantity(${item.product.id}, -1,${account.aid})|"> - </span>
+                                                            <input type="number" class="quantity"
+                                                                   th:id="'quantityInput' + ${item.product.id}"
+                                                                   th:value="${item.quantity}" readonly>
+                                                            <span class="quantity-plus"
+                                                                  th:onclick="|updateQuantity(${item.product.id}, 1,${account.aid})|"> + </span>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </td>
-                                            <td><a href="javascript:;"><i class="far fa-times-circle"></i></a></td>
-                                            <td>$375</td>
+                                            <td>
+                                                <a href="javascript:;"
+                                                   th:onclick="|removeFromCart(${item.product.id}, ${account.aid})|">
+                                                    <i class="far fa-times-circle"></i>
+                                                </a>
+                                            </td>
+                                            <td th:text="'¥' + ${#numbers.formatDecimal(item.quantity * item.product.price, 1, 2)}">
+                                                小计
+                                            </td>
                                         </tr>
                                         <tr>
-                                            <td>
-                                                <div class="img-chair">
-                                                    <img src="static/picture/product2.png" alt=" ">
-                                                </div>
-                                            </td>
-                                            <td>Ceiling Light</td>
-                                            <td>$79</td>
-                                            <td>
-                                                <div class="int-table-quantity">
-                                                    <div class="quantity-wrapper">
-                                                        <div class="input-group">
-                                                            <span class="quantity-minus"> - </span>
-                                                            <input type="number" class="quantity" value="1">
-                                                            <span class="quantity-plus"> + </span>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </td>
-                                            <td><a href="javascript:;"><i class="far fa-times-circle"></i></a></td>
-                                            <td>$275</td>
+                                            <td colspan="4"></td>
+                                            <td><b>总价为 :</b></td>
+                                            <td th:text="'CNY: ' + ${totalPrice}">总价</td>
                                         </tr>
                                         <tr>
+                                            <td colspan="4"></td>
                                             <td>
-                                                <div class="img-chair">
-                                                    <img src="static/picture/product3.png" alt=" ">
-                                                </div>
+                                                <a href="/shopping/product" class="btn btn-danger squer-btn mt-2 mr-2">继续购物</a>
                                             </td>
-                                            <td>Wooden Sofa</td>
-                                            <td>$96</td>
                                             <td>
-                                                <div class="int-table-quantity">
-                                                    <div class="quantity-wrapper">
-                                                        <div class="input-group">
-                                                            <span class="quantity-minus"> - </span>
-                                                            <input type="number" class="quantity" value="3">
-                                                            <span class="quantity-plus"> + </span>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </td>
-                                            <td><a href="javascript:;"><i class="far fa-times-circle"></i></a></td>
-                                            <td>$475</td>
-                                        </tr>
-                                        <tr>
-                                            <td>
-                                                <div class="ad-breadcrumb ad-breadcrumb2 dd-flex">
-                                                    <div class="form-group">
-                                                        <div class="ad-user-btn">
-                                                            <input class="form-control" type="text"
-                                                                   placeholder="Enter Coupan Code">
-                                                        </div>
-                                                    </div>
-                                                    <div class="form-group ad-apply-cart">
-                                                        <a class="ad-btn">Apply</a>
-                                                    </div>
-                                                </div>
-                                            </td>
-                                            <td>&nbsp;</td>
-                                            <td>&nbsp;</td>
-                                            <td>&nbsp;</td>
-                                            <td><b>Total Price :</b></td>
-                                            <td>$6935.00</td>
-                                        </tr>
-                                        <tr>
-                                            <td>&nbsp;</td>
-                                            <td>&nbsp;</td>
-                                            <td>&nbsp;</td>
-                                            <td>&nbsp;</td>
-                                            <td><a href="all-product.html" class="btn btn-danger squer-btn mt-2 mr-2">Continue
-                                                Shopping</a></td>
-                                            <td><a href="checkout.html" class="btn btn-success squer-btn mt-2 mr-2">Checkout</a>
+                                                <a href="/shopping/checkout"
+                                                   class="btn btn-success squer-btn mt-2 mr-2">买单</a>
                                             </td>
                                         </tr>
-                                        </tbody>
+
                                     </table>
                                 </div>
                             </div>
