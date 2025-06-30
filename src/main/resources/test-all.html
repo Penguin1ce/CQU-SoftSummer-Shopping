@@ -104,7 +104,7 @@
                                         <div class="product-ovr-links">
                                             <ul>
                                                 <li>
-                                                    <a href="/shopping/cart">
+                                                    <a th:onclick="'addOneToCart(' + ${account.aid} + ',' + ${product.id} + ')'" >>
                                                         <svg xmlns="http://www.w3.org/2000/svg" width="17px"
                                                              height="16px">
                                                             <path fill-rule="evenodd" fill="rgb(255, 255, 255)"
@@ -191,6 +191,9 @@
 <script src="static/js/popper.min.js"></script>
 <script src="static/js/bootstrap.min.js"></script>
 <script src="static/js/custom.js"></script>
+<script src="static/js/main.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
 </body>
 
 </html>

@@ -70,11 +70,30 @@ function find(str) {
 
 }
 
-function addToCart(productId, email, number) {
-    axios.post('/shopping/addToCart', {productId: productId, email: email, number: number})
+function addToCart(aid, id) {
+    // 获取商品数量
+    const quantity = document.getElementById('quantityInput').value;
+    axios.post('/shopping/cart/add', {aid: aid, id: id, quantity: quantity})
         .then(({data}) => {
             if (data.success) {
-                alert('商品已添加到购物车！');
+                alert('已经成功添加' + data.quantity + '件商品到购物车！');
+            } else {
+                alert('添加失败：' + (data.message || '请稍后再试'));
+            }
+        })
+        .catch(error => {
+            console.error('添加到购物车失败:', error);
+            alert('服务器错误，请稍后再试。');
+        });
+}
+
+function addOneToCart(aid, id) {
+    // 获取商品数量
+    const quantity = 1; // 每次添加一件商品
+    axios.post('/shopping/cart/add', {aid: aid, id: id, quantity: quantity})
+        .then(({data}) => {
+            if (data.success) {
+                alert('已经成功添加' + data.quantity + '件商品到购物车！');
             } else {
                 alert('添加失败：' + (data.message || '请稍后再试'));
             }

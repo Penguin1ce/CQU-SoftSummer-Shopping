@@ -2,7 +2,7 @@
 <configuration>
     <!-- 从 application.properties 中读取 log.level，没有就默认为 INFO -->
     <property name="LOG_LEVEL" value="${log.level:-INFO}"/>
-    <property name="LOG_PATH" value="/Users/firefly/Documents/code/java/BookManage/shopping/log"/>
+    <property name="LOG_PATH" value="/Users/firefly/Developer/code/java/BookManage/shopping/log"/>
 
     <!-- 控制台输出 -->
     <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">

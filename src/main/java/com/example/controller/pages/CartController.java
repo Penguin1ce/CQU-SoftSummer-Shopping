@@ -1,29 +1,52 @@
 package com.example.controller.pages;
 
+import com.alibaba.fastjson2.JSONObject;
+import com.example.entity.Account;
+import com.example.service.CartService;
 import jakarta.servlet.http.HttpSession;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.HashMap;
+import java.util.Map;
 
 @Controller
 @Slf4j//购物车
 public class CartController {
+    CartService cartService;
+
+    @Autowired
+    public CartController(CartService cartService) {
+        this.cartService = cartService;
+    }
+
     @GetMapping("/cart")
-    public String cart() {
+    public String cart(HttpSession session) {
+        Account tem = (Account) session.getAttribute("Account");
+
         return "cart";
     }
 
-    // 处理添加到购物车表单提交
-    @PostMapping("/cart/add")
-    public String addToCart(@RequestParam("productId") Long productId,
-                            @RequestParam("quantity") Integer quantity,
-                            HttpSession session) {
+    @PostMapping(value = "/cart/add", consumes = "application/json", produces = "application/json")
+    @ResponseBody
+    public Map<String, Object> addToCart(@RequestBody Map<String, Object> body) {
+        int accountId = Integer.parseInt(body.get("aid").toString());
+        Integer productId = Integer.valueOf(body.get("id").toString());
+        Integer quantity = Integer.valueOf(body.get("quantity").toString());
+        Map<String, Object> response = new HashMap<>();
+        if (cartService.addToCart(accountId, productId, quantity)) {
+            log.info("添加到购物车成功: accountId={}, productId={}, quantity={}", accountId, productId, quantity);
+            response.put("success", true);
+        } else {
+            log.error("添加到购物车失败: accountId={}, productId={}, quantity={}", accountId, productId, quantity);
+            response.put("success", false);
 
-        System.out.println("添加到购物车: productId=" + productId + ", quantity=" + quantity);
-
-        return "redirect:/cart"; // 添加后跳转到购物车页面
+        }
+        response.put("pid", productId);
+        response.put("quantity", quantity);
+        return response;
     }
+
 }
