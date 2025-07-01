@@ -162,3 +162,19 @@ function removeFromCart(productId, aid) {
             alert('服务器错误，请稍后再试。');
         });
 }
+
+function moveToCart(productId) {
+    axios.post('/shopping/wanted/move-to-cart', {productId: productId})
+        .then(({data}) => {
+            if (data.success) {
+                alert('商品已移至购物车！');
+                location.reload(); // 刷新页面以更新购物车
+            } else {
+                alert('移动失败：' + (data.message || '请稍后再试'));
+            }
+        })
+        .catch(error => {
+            console.error('移动商品失败:', error);
+            alert('服务器错误，请稍后再试。');
+        });
+}

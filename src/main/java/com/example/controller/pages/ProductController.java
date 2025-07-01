@@ -48,18 +48,4 @@ public class ProductController {
         return "product-single";
     }
 
-    @RequestMapping("/wanted")
-    public String wanted() {
-        return "wishlist";
-    }
-
-    @RequestMapping("/orders")
-    public String orders() {
-        return "orders";
-    }
-
-    @RequestMapping("/profile")
-    public String profile() {
-        return "profile";
-    }
 }

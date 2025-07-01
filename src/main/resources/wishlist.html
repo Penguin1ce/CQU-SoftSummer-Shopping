@@ -47,14 +47,14 @@
                 <div class="colxl-12 col-lg-12 col-md-12 col-sm-12 col-12">
                     <div class="page-title-wrapper">
                         <div class="page-title-box">
-                            <h4 class="page-title">Wishlist</h4>
+                            <h4 class="page-title">心愿单</h4>
                         </div>
                         <div class="breadcrumb-list">
                             <ul>
                                 <li class="breadcrumb-link">
-                                    <a href="javascript:void(0);"><i class="fas fa-home mr-2"></i>Dashboard</a>
+                                    <a href="javascript:void(0);"><i class="fas fa-home mr-2"></i>淘宝</a>
                                 </li>
-                                <li class="breadcrumb-link active">Wishlist</li>
+                                <li class="breadcrumb-link active">😍</li>
                             </ul>
                         </div>
                     </div>
@@ -65,304 +65,58 @@
                 <div class="col-lg-12">
                     <div class="card">
                         <div class="card-header">
-                            <h5>Wishlist</h5>
+                            <h5>心愿单</h5>
                         </div>
                         <div class="card-body pb-2">
+                            <!-- 若心愿单为空 -->
+                            <div th:if="${#lists.isEmpty(wishlist)}" class="text-center py-5">
+                                <i class="fa fa-heart-o fa-2x text-muted mb-3"></i>
+                                <p class="text-muted">你的心愿单还是空的～</p>
+                                <a class="btn btn-outline-primary" th:href="@{/product}">去逛逛</a>
+                            </div>
+                            <!-- 列表 -->
                             <div class="row">
-                                <div class="col-xl-3 col-lg-6 col-md-6">
-                                    <div class="prooduct-details-box">
+                                <div class="col-xl-3 col-lg-6 col-md-6 mb-4"
+                                     th:each="item : ${wishlist}">
+                                    <div class="prooduct-details-box"
+                                         th:classappend="${item.product.stock_quantity == 0}? ' disabled'">
                                         <div class="media">
-                                            <img src="static/picture/product.png" alt="">
+                                            <img th:src="@{'/static/picture/' + ${item.product.image_url}}" alt=""
+                                                 style="max-height:100px;width:auto;">
+
                                             <div class="media-body ms-3">
                                                 <div class="product-name">
-                                                    <h6><a href="javascript:;" title="">Dining Chair</a></h6>
+                                                    <h6>
+                                                        <a th:href="@{/product/{id}(id=${item.product.id})}"
+                                                           th:text="${item.product.name}">Product Name</a>
+                                                    </h6>
                                                 </div>
-                                                <div class="rating"><i class="fa fa-star"></i><i class="fa fa-star"></i><i
-                                                        class="fa fa-star"></i><i class="fa fa-star"></i><i
-                                                        class="fa fa-star"></i></div>
+
+                                                <!-- ★简单星级：根据 rating 生成星星，后台自己计算整数 -->
+                                                <!--                                                <div class="rating">-->
+                                                <!--                                                    <i class="fa fa-star"-->
+                                                <!--                                                       th:each="n : ${#numbers.sequence(1, item.product.rating)}"></i>-->
+                                                <!--                                                </div>-->
+
                                                 <div class="price">
-                                                    <div class="text-muted me-2">Price: 210$</div>
+                                                    <span class="text-muted me-2">价格:</span>
+                                                    <span th:text="|¥ ${item.product.price}|"></span>
                                                 </div>
+
                                                 <div class="avaiabilty">
-                                                    <div class="text-success">In stock</div>
+                                                    <div class="text-success"><span
+                                                            th:class="'text-' + (${item.product.stock_quantity>0}? 'success':'danger')"
+                                                            th:text="${item.product.stock_quantity>0? '货源充足':'缺货'}">
+                            </span></div>
+
+
+                                                    <!-- “移至购物车”按钮 -->
                                                     <button type="button"
-                                                            class="btn btn-primary squer-btn sm-btn mt-2 mr-2">Move to
-                                                        Cart
-                                                    </button>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-xl-3 col-lg-6 col-md-6">
-                                    <div class="prooduct-details-box">
-                                        <div class="media">
-                                            <img src="static/picture/product2.png" alt="">
-                                            <div class="media-body ms-3">
-                                                <div class="product-name">
-                                                    <h6><a href="javascript:;" title="">Ceiling Light</a></h6>
-                                                </div>
-                                                <div class="rating"><i class="fa fa-star"></i><i class="fa fa-star"></i><i
-                                                        class="fa fa-star"></i><i class="fa fa-star"></i><i
-                                                        class="fa fa-star"></i></div>
-                                                <div class="price">
-                                                    <div class="text-muted me-2">Price: 210$</div>
-                                                </div>
-                                                <div class="avaiabilty">
-                                                    <div class="text-success">In stock</div>
-                                                    <button type="button"
-                                                            class="btn btn-primary squer-btn sm-btn mt-2 mr-2">Move to
-                                                        Cart
-                                                    </button>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-xl-3 col-lg-6 col-md-6">
-                                    <div class="prooduct-details-box">
-                                        <div class="media">
-                                            <img src="static/picture/product3.png" alt="">
-                                            <div class="media-body ms-3">
-                                                <div class="product-name">
-                                                    <h6><a href="javascript:;" title="">Wooden Sofa</a></h6>
-                                                </div>
-                                                <div class="rating"><i class="fa fa-star"></i><i class="fa fa-star"></i><i
-                                                        class="fa fa-star"></i><i class="fa fa-star"></i><i
-                                                        class="fa fa-star"></i></div>
-                                                <div class="price">
-                                                    <div class="text-muted me-2">Price: 210$</div>
-                                                </div>
-                                                <div class="avaiabilty">
-                                                    <div class="text-success">In stock</div>
-                                                    <button type="button"
-                                                            class="btn btn-primary squer-btn sm-btn mt-2 mr-2">Move to
-                                                        Cart
-                                                    </button>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-xl-3 col-lg-6 col-md-6">
-                                    <div class="prooduct-details-box">
-                                        <div class="media">
-                                            <img src="static/picture/product4.png" alt="">
-                                            <div class="media-body ms-3">
-                                                <div class="product-name">
-                                                    <h6><a href="javascript:;" title="">Dining Chair</a></h6>
-                                                </div>
-                                                <div class="rating"><i class="fa fa-star"></i><i class="fa fa-star"></i><i
-                                                        class="fa fa-star"></i><i class="fa fa-star"></i><i
-                                                        class="fa fa-star"></i></div>
-                                                <div class="price">
-                                                    <div class="text-muted me-2">Price: 210$</div>
-                                                </div>
-                                                <div class="avaiabilty">
-                                                    <div class="text-success">In stock</div>
-                                                    <button type="button"
-                                                            class="btn btn-primary squer-btn sm-btn mt-2 mr-2">Move to
-                                                        Cart
-                                                    </button>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-xl-3 col-lg-6 col-md-6">
-                                    <div class="prooduct-details-box ad-details-box2">
-                                        <div class="media">
-                                            <img src="static/picture/product.png" alt="">
-                                            <div class="media-body ms-3">
-                                                <div class="product-name">
-                                                    <h6><a href="javascript:;" title="">Dining Chair</a></h6>
-                                                </div>
-                                                <div class="rating"><i class="fa fa-star"></i><i class="fa fa-star"></i><i
-                                                        class="fa fa-star"></i><i class="fa fa-star"></i><i
-                                                        class="fa fa-star"></i></div>
-                                                <div class="price">
-                                                    <div class="text-muted me-2">Price: 210$</div>
-                                                </div>
-                                                <div class="avaiabilty">
-                                                    <div class="text-success">In stock</div>
-                                                    <button type="button"
-                                                            class="btn btn-primary squer-btn sm-btn mt-2 mr-2">Move to
-                                                        Cart
-                                                    </button>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-xl-3 col-lg-6 col-md-6">
-                                    <div class="prooduct-details-box ad-details-box2">
-                                        <div class="media">
-                                            <img src="static/picture/product2.png" alt="">
-                                            <div class="media-body ms-3">
-                                                <div class="product-name">
-                                                    <h6><a href="javascript:;" title="">Ceiling Light</a></h6>
-                                                </div>
-                                                <div class="rating"><i class="fa fa-star"></i><i class="fa fa-star"></i><i
-                                                        class="fa fa-star"></i><i class="fa fa-star"></i><i
-                                                        class="fa fa-star"></i></div>
-                                                <div class="price">
-                                                    <div class="text-muted me-2">Price: 210$</div>
-                                                </div>
-                                                <div class="avaiabilty">
-                                                    <div class="text-success">In stock</div>
-                                                    <button type="button"
-                                                            class="btn btn-primary squer-btn sm-btn mt-2 mr-2">Move to
-                                                        Cart
-                                                    </button>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-xl-3 col-lg-6 col-md-6">
-                                    <div class="prooduct-details-box ad-details-box2">
-                                        <div class="media">
-                                            <img src="static/picture/product3.png" alt="">
-                                            <div class="media-body ms-3">
-                                                <div class="product-name">
-                                                    <h6><a href="javascript:;" title="">Wooden Sofa</a></h6>
-                                                </div>
-                                                <div class="rating"><i class="fa fa-star"></i><i class="fa fa-star"></i><i
-                                                        class="fa fa-star"></i><i class="fa fa-star"></i><i
-                                                        class="fa fa-star"></i></div>
-                                                <div class="price">
-                                                    <div class="text-muted me-2">Price: 210$</div>
-                                                </div>
-                                                <div class="avaiabilty">
-                                                    <div class="text-success">In stock</div>
-                                                    <button type="button"
-                                                            class="btn btn-primary squer-btn sm-btn mt-2 mr-2">Move to
-                                                        Cart
-                                                    </button>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-xl-3 col-lg-6 col-md-6">
-                                    <div class="prooduct-details-box ad-details-box2">
-                                        <div class="media">
-                                            <img src="static/picture/product4.png" alt="">
-                                            <div class="media-body ms-3">
-                                                <div class="product-name">
-                                                    <h6><a href="javascript:;" title="">Dining Chair</a></h6>
-                                                </div>
-                                                <div class="rating"><i class="fa fa-star"></i><i class="fa fa-star"></i><i
-                                                        class="fa fa-star"></i><i class="fa fa-star"></i><i
-                                                        class="fa fa-star"></i></div>
-                                                <div class="price">
-                                                    <div class="text-muted me-2">Price: 210$</div>
-                                                </div>
-                                                <div class="avaiabilty">
-                                                    <div class="text-success">In stock</div>
-                                                    <button type="button"
-                                                            class="btn btn-primary squer-btn sm-btn mt-2 mr-2">Move to
-                                                        Cart
-                                                    </button>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-xl-3 col-lg-6 col-md-6">
-                                    <div class="prooduct-details-box ad-details-box2">
-                                        <div class="media">
-                                            <img src="static/picture/product.png" alt="">
-                                            <div class="media-body ms-3">
-                                                <div class="product-name">
-                                                    <h6><a href="javascript:;" title="">Dining Chair</a></h6>
-                                                </div>
-                                                <div class="rating"><i class="fa fa-star"></i><i class="fa fa-star"></i><i
-                                                        class="fa fa-star"></i><i class="fa fa-star"></i><i
-                                                        class="fa fa-star"></i></div>
-                                                <div class="price">
-                                                    <div class="text-muted me-2">Price: 210$</div>
-                                                </div>
-                                                <div class="avaiabilty">
-                                                    <div class="text-success">In stock</div>
-                                                    <button type="button"
-                                                            class="btn btn-primary squer-btn sm-btn mt-2 mr-2">Move to
-                                                        Cart
-                                                    </button>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-xl-3 col-lg-6 col-md-6">
-                                    <div class="prooduct-details-box ad-details-box2">
-                                        <div class="media">
-                                            <img src="static/picture/product2.png" alt="">
-                                            <div class="media-body ms-3">
-                                                <div class="product-name">
-                                                    <h6><a href="javascript:;" title="">Ceiling Light</a></h6>
-                                                </div>
-                                                <div class="rating"><i class="fa fa-star"></i><i class="fa fa-star"></i><i
-                                                        class="fa fa-star"></i><i class="fa fa-star"></i><i
-                                                        class="fa fa-star"></i></div>
-                                                <div class="price">
-                                                    <div class="text-muted me-2">Price: 210$</div>
-                                                </div>
-                                                <div class="avaiabilty">
-                                                    <div class="text-success">In stock</div>
-                                                    <button type="button"
-                                                            class="btn btn-primary squer-btn sm-btn mt-2 mr-2">Move to
-                                                        Cart
-                                                    </button>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-xl-3 col-lg-6 col-md-6">
-                                    <div class="prooduct-details-box ad-details-box2">
-                                        <div class="media">
-                                            <img src="static/picture/product3.png" alt="">
-                                            <div class="media-body ms-3">
-                                                <div class="product-name">
-                                                    <h6><a href="javascript:;" title="">Wooden Sofa</a></h6>
-                                                </div>
-                                                <div class="rating"><i class="fa fa-star"></i><i class="fa fa-star"></i><i
-                                                        class="fa fa-star"></i><i class="fa fa-star"></i><i
-                                                        class="fa fa-star"></i></div>
-                                                <div class="price">
-                                                    <div class="text-muted me-2">Price: 210$</div>
-                                                </div>
-                                                <div class="avaiabilty">
-                                                    <div class="text-success">In stock</div>
-                                                    <button type="button"
-                                                            class="btn btn-primary squer-btn sm-btn mt-2 mr-2">Move to
-                                                        Cart
-                                                    </button>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-xl-3 col-lg-6 col-md-6">
-                                    <div class="prooduct-details-box ad-details-box2">
-                                        <div class="media">
-                                            <img src="static/picture/product4.png" alt="">
-                                            <div class="media-body ms-3">
-                                                <div class="product-name">
-                                                    <h6><a href="javascript:;" title="">Dining Chair</a></h6>
-                                                </div>
-                                                <div class="rating"><i class="fa fa-star"></i><i class="fa fa-star"></i><i
-                                                        class="fa fa-star"></i><i class="fa fa-star"></i><i
-                                                        class="fa fa-star"></i></div>
-                                                <div class="price">
-                                                    <div class="text-muted me-2">Price: 210$</div>
-                                                </div>
-                                                <div class="avaiabilty">
-                                                    <div class="text-success">In stock</div>
-                                                    <button type="button"
-                                                            class="btn btn-primary squer-btn sm-btn mt-2 mr-2">Move to
-                                                        Cart
+                                                            class="btn btn-primary squer-btn sm-btn mt-2 mr-2"
+                                                            th:if="${item.product.stock_quantity>0}"
+                                                            th:attr="data-pid=${item.product.id}"
+                                                            th:onclick="|moveToCart(${item.product.id})|">
+                                                            添加到购物车
                                                     </button>
                                                 </div>
                                             </div>
@@ -371,12 +125,14 @@
                                 </div>
                             </div>
                         </div>
+
+
                     </div>
                 </div>
             </div>
 
             <div class="ad-footer-btm">
-                <p>Copyright &copy; 2021.Company name All rights reserved.<a target="_blank"></a>
+                <p>Copyright &copy; 2021.CQU All rights reserved.<a target="_blank"></a>
                 </p>
             </div>
         </div>
@@ -392,6 +148,8 @@
 <script src="static/js/popper.min.js"></script>
 <script src="static/js/bootstrap.min.js"></script>
 <script src="static/js/custom.js"></script>
+<script src="static/js/main.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 </body>
 
 </html>
