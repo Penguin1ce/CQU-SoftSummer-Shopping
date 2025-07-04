@@ -6,6 +6,7 @@ import com.example.entity.Account;
 import com.example.entity.AliPayDTO;
 import com.example.entity.Order;
 import com.example.service.AliPayService;
+import com.example.service.CartService;
 import com.example.service.OrderService;
 import com.mysql.cj.Session;
 import jakarta.servlet.http.HttpServletRequest;
@@ -33,6 +34,8 @@ public class PayController {
     private AliPayService aliPayService;
     @Autowired
     private OrderService orderService;
+    @Autowired
+    private CartService cartService;
 
     @Value("${alipay.publicKey}")
     private String alipayPublicKey;
@@ -72,6 +75,7 @@ public class PayController {
 
         orderService.create(base_order);  // 保存订单到数据库
         System.out.println("用户" + account + "提交订单：" + order);
+        cartService.clearCart(account.getAid());  // 清空购物车
         // 发起支付宝支付
         return aliPayService.aliPay(order);
     }
@@ -95,7 +99,7 @@ public class PayController {
                 "RSA2"
         );
         if (!pass) {
-            return "error/403";   // 取决于你自己的错误页
+            return "error/403";   //
         }
 
         String outTradeNo = data.get("out_trade_no");
