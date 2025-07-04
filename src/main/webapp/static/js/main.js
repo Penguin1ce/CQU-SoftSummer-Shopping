@@ -18,7 +18,7 @@ function login() {
     }).then(({data}) => {
         if (data.success) {
             // 跳转到主页或用户中心
-            window.location.href = '/shopping/home';
+            window.location.href = '/shopping/product';
         } else {
             alert('登录失败：' + (data.message || '请检查邮箱和密码'));
         }
@@ -100,6 +100,21 @@ function addOneToCart(aid, id) {
         })
         .catch(error => {
             console.error('添加到购物车失败:', error);
+            alert('服务器错误，请稍后再试。');
+        });
+}
+
+function addToWishlist(id) {
+    axios.post('/shopping/wanted/add', {id: id})
+        .then(({data}) => {
+            if (data.success) {
+                alert('商品已添加到心愿单！');
+            } else {
+                alert('添加失败：' + (data.message || '请稍后再试'));
+            }
+        })
+        .catch(error => {
+            console.error('添加到心愿单失败:', error);
             alert('服务器错误，请稍后再试。');
         });
 }

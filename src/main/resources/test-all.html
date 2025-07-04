@@ -104,7 +104,7 @@
                                         <div class="product-ovr-links">
                                             <ul>
                                                 <li>
-                                                    <a th:onclick="'addOneToCart(' + ${account.aid} + ',' + ${product.id} + ')'" >>
+                                                    <a th:onclick="'addOneToCart(' + ${account.aid} + ',' + ${product.id} + ')'">>
                                                         <svg xmlns="http://www.w3.org/2000/svg" width="17px"
                                                              height="16px">
                                                             <path fill-rule="evenodd" fill="rgb(255, 255, 255)"
@@ -122,7 +122,7 @@
                                                     </a>
                                                 </li>
                                                 <li>
-                                                    <a href="/shopping/wanted">
+                                                    <a th:onclick="'addToWishlist(' + ${product.id} + ')'">>
                                                         <svg xmlns="http://www.w3.org/2000/svg" width="19px"
                                                              height="17px">
                                                             <path fill-rule="evenodd" fill="rgb(255, 255, 255)"
@@ -175,7 +175,7 @@
                 </div>
             </div>
             <div class="ad-footer-btm">
-                <p>Copyright &copy; 2021.CQU All rights reserved.<a target="_blank"></a>
+                <p>Copyright &copy; 2025.重庆大学 All rights reserved.<a target="_blank"></a>
                 </p>
             </div>
         </div>

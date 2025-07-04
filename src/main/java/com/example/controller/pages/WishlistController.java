@@ -39,13 +39,27 @@ public class WishlistController {
         return "wishlist"; // 对应 wishlist.html
     }
 
-    // POST /wanted/add?pid=xxx
+    // POST /wanted/add
     @PostMapping("/add")
     @ResponseBody
-    public boolean add(@RequestParam("pid") int pid,
+    public Map<String, Object> add(@RequestBody Map<String, Integer> payload,
                        HttpSession session) {
         Account account = (Account) session.getAttribute("Account");
-        return account != null && wishlistService.add(account.getAid(), pid);
+        JSONObject response = new JSONObject();
+        if (account == null) {
+            response.put("success", false);
+            response.put("message", "请先登录");
+            return response;
+        }
+        Integer pid = payload.get("id");
+        if (pid == null) {
+            response.put("success", false);
+            response.put("message", "商品ID不能为空");
+            return response;
+        }
+        wishlistService.add(account.getAid(), pid);
+        response.put("success", true);
+        return response;
     }
 
     // POST /wishlist/remove?pid=xxx

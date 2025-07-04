@@ -1,6 +1,7 @@
 package com.example.config;
 
 import com.alibaba.fastjson2.support.spring6.http.converter.FastJsonHttpMessageConverter;
+import com.example.interceptor.CorsInterceptor;
 import com.example.interceptor.LoginInterceptor;
 import org.apache.ibatis.datasource.pooled.PooledDataSource;
 import org.mybatis.spring.SqlSessionFactoryBean;
@@ -22,7 +23,8 @@ import java.util.List;
 @ComponentScans({
         @ComponentScan("com.example.controller"),
         @ComponentScan("com.example.entity"),
-        @ComponentScan("com.example.service")
+        @ComponentScan("com.example.service"),
+        @ComponentScan("com.example.config"),
 })
 @MapperScan("com.example.mapper")
 public class WebConfiguration implements WebMvcConfigurer {
@@ -82,10 +84,20 @@ public class WebConfiguration implements WebMvcConfigurer {
         bean.setDataSource(dataSource);
         return bean;
     }
+
+    // 跨域拦截器 Bean
+    @Bean
+    public CorsInterceptor corsInterceptor() {
+        return new CorsInterceptor();
+    }
+
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
+        // 跨域拦截器
+        registry.addInterceptor(corsInterceptor()).addPathPatterns("/**");
         registry.addInterceptor(new LoginInterceptor())
                 .addPathPatterns("/**")  // 拦截所有请求
                 .excludePathPatterns("/login", "/register", "/static/**"); // 放行登录、注册和静态资源
+
     }
 }
