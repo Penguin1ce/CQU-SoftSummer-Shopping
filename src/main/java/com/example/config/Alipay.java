@@ -5,6 +5,7 @@ import com.alipay.api.AlipayApiException;
 import com.alipay.api.AlipayClient;
 import com.alipay.api.DefaultAlipayClient;
 import com.alipay.api.request.AlipayTradePagePayRequest;
+import com.example.entity.AliPayDTO;
 import com.example.entity.Order;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -25,7 +26,7 @@ public class Alipay {
      * @return
      * @throws AlipayApiException
      */
-    public String pay(Order order) throws AlipayApiException {
+    public String pay(AliPayDTO order) throws AlipayApiException {
 
         // 支付宝网关
         String serverUrl = alipayConfig.getGatewayUrl();

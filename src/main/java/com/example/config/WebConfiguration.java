@@ -93,11 +93,18 @@ public class WebConfiguration implements WebMvcConfigurer {
 
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
-        // 跨域拦截器
-        registry.addInterceptor(corsInterceptor()).addPathPatterns("/**");
-        registry.addInterceptor(new LoginInterceptor())
-                .addPathPatterns("/**")  // 拦截所有请求
-                .excludePathPatterns("/login", "/register", "/static/**"); // 放行登录、注册和静态资源
 
+        registry.addInterceptor(corsInterceptor())
+                .addPathPatterns("/**")
+                .order(0);
+
+        registry.addInterceptor(new LoginInterceptor())
+                .addPathPatterns("/**")
+                .excludePathPatterns(
+                        "/login", "/login.html", "/register", "/error",
+                        "/static/**",                          // 静态资源
+                        "/order/pay/return", "/order/pay/notify"
+                )
+                .order(1);
     }
 }

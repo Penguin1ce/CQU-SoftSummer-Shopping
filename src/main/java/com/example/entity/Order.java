@@ -6,34 +6,29 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
 @Accessors(chain = true)
 public class Order {
-    /**
-     * 商户订单号，必填
-     */
-    private String out_trade_no;
-    /**
-     * 订单名称，必填
-     */
+    private Long id;
+
+    private Integer aid;          // 用户 ID
+
+    private String outTradeNo;
     private String subject;
-    /**
-     * 付款金额，必填
-     * 根据支付宝接口协议，必须使用下划线
-     */
-    private String total_amount;
-    /**
-     * 商品描述，可空
-     */
+    private String totalAmount;
     private String description;
-    /**
-     * 超时时间参数
-     */
-    private String timeout_express = "10m";
-    /**
-     * 产品编号
-     */
-    private String product_code = "FAST_INSTANT_TRADE_PAY";
+
+    private String payStatus = "UNPAID";   // ← 新增
+
+    private String timeoutExpress = "10m";
+    private String productCode = "FAST_INSTANT_TRADE_PAY";
+
+    private LocalDateTime createdAt;
+    private LocalDateTime paidAt;
+    private String alipayTradeNo;
 }

@@ -1,22 +1,41 @@
 package com.example.controller;
 
 import com.alipay.api.AlipayApiException;
+import com.alipay.api.internal.util.AlipaySignature;
+import com.example.entity.Account;
+import com.example.entity.AliPayDTO;
 import com.example.entity.Order;
 import com.example.service.AliPayService;
-import jakarta.servlet.http.HttpServletResponse;
+import com.example.service.OrderService;
+import com.mysql.cj.Session;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+
+import java.math.BigDecimal;
+import java.nio.charset.StandardCharsets;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 /**
  * 支付宝支付控制器（沙箱环境）
  */
 @CrossOrigin
-@RestController
+@Controller
 @RequestMapping("/order")
 public class PayController {
 
     @Autowired
     private AliPayService aliPayService;
+    @Autowired
+    private OrderService orderService;
+
+    @Value("${alipay.publicKey}")
+    private String alipayPublicKey;
 
     /**
      * 支付宝支付接口（POST 调用）
@@ -28,41 +47,89 @@ public class PayController {
      * @return 支付跳转表单 HTML
      * @throws AlipayApiException SDK 抛出的异常
      */
-    @PostMapping("/alipay")
+    @PostMapping(value = "/alipay", produces = "text/html;charset=UTF-8")
+    @ResponseBody
     public String alipay(
             @RequestParam String outTradeNo,
             @RequestParam String subject,
             @RequestParam String totalAmount,
-            @RequestParam(required = false) String description
+            @RequestParam(required = false) String description, HttpSession session
     ) throws AlipayApiException {
 
         // 构造订单对象
-        Order order = new Order();
+        AliPayDTO order = new AliPayDTO();
         order.setOut_trade_no(outTradeNo);
         order.setSubject(subject);
         order.setTotal_amount(totalAmount);
         order.setDescription(description);
+        Account account = (Account) session.getAttribute("Account");
+        Order base_order = new Order();
+        base_order.setAid(account.getAid());  // 设置用户ID
+        base_order.setOutTradeNo(order.getOut_trade_no());
+        base_order.setSubject(order.getSubject());
+        base_order.setTotalAmount(order.getTotal_amount());
+        base_order.setDescription(order.getDescription());
 
-        System.out.println("提交订单：" + order);
-
+        orderService.create(base_order);  // 保存订单到数据库
+        System.out.println("用户" + account + "提交订单：" + order);
         // 发起支付宝支付
         return aliPayService.aliPay(order);
     }
 
-    @GetMapping("/testpay")
-    public void testPay(HttpServletResponse response) throws Exception {
-        Order order = new Order();
-        order.setOut_trade_no("TEST" + System.currentTimeMillis()); // 唯一订单号
-        order.setSubject("测试商品");
-        order.setTotal_amount("0.01");
-        order.setDescription("支付宝沙箱测试订单");
+    // ---------- 支付宝同步回跳 ----------
+    @GetMapping("/pay/return")
+    public String alipayReturn(HttpServletRequest request, Model model) throws Exception {
+        Map<String, String[]> params = request.getParameterMap();
+        // 1) 把 Map<String,String[]> ➜ Map<String,String>
+        Map<String, String> data = params.entrySet().stream()
+                .collect(Collectors.toMap(
+                        Map.Entry::getKey,
+                        e -> e.getValue()[0]
+                ));
 
-        String form = aliPayService.aliPay(order); // 获取支付表单
+        // 2) 验签
+        boolean pass = AlipaySignature.rsaCheckV1(
+                data,
+                alipayPublicKey,
+                StandardCharsets.UTF_8.name(),
+                "RSA2"
+        );
+        if (!pass) {
+            return "error/403";   // 取决于你自己的错误页
+        }
 
-        response.setContentType("text/html;charset=UTF-8");
-        response.getWriter().write(form);
-        response.getWriter().flush();
-        response.getWriter().close();
+        String outTradeNo = data.get("out_trade_no");
+        Order order = orderService.findByOutTradeNo(outTradeNo);
+
+        // 3) 如果还没改状态，可以再次确认 / 查询
+        if ("UNPAID".equals(order.getPayStatus())) {
+            // 防并发：也可以调用 aliPayService.queryTrade(outTradeNo)
+            orderService.markPaid(outTradeNo, data.get("trade_no"));
+        }
+
+        // 4) 带数据去成功页
+        model.addAttribute("order", order);
+        return "success";   // resources/templates/success.html
+    }
+
+    // ---------- 支付宝服务器端异步通知 ----------
+    @PostMapping("/pay/notify")
+    @ResponseBody
+    public String alipayNotify(HttpServletRequest request) throws Exception {
+        Map<String, String[]> params = request.getParameterMap();
+        Map<String, String> data = params.entrySet().stream()
+                .collect(Collectors.toMap(
+                        Map.Entry::getKey,
+                        e -> e.getValue()[0]
+                ));
+        boolean pass = AlipaySignature.rsaCheckV1(data, alipayPublicKey,
+                StandardCharsets.UTF_8.name(), "RSA2");
+        if (!pass) return "failure";
+
+        if ("TRADE_SUCCESS".equals(data.get("trade_status"))) {
+            orderService.markPaid(data.get("out_trade_no"), data.get("trade_no"));
+        }
+        return "success";
     }
 
 }

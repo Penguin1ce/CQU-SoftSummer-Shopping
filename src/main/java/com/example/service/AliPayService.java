@@ -1,6 +1,7 @@
 package com.example.service;
 
 import com.alipay.api.AlipayApiException;
+import com.example.entity.AliPayDTO;
 import com.example.entity.Order;
 
 /**
@@ -15,6 +16,6 @@ public interface AliPayService {
      * @return 支付跳转表单（HTML 字符串）
      * @throws AlipayApiException 支付宝 SDK 异常
      */
-    String aliPay(Order order) throws AlipayApiException;
+    String aliPay(AliPayDTO order) throws AlipayApiException;
 }
 

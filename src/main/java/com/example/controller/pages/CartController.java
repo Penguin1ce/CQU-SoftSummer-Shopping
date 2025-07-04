@@ -35,12 +35,10 @@ public class CartController {
         }
 
         List<CartItem> cartItems = cartService.getCartItems(account.getAid());
-
         // 计算总价
         BigDecimal totalPrice = cartItems.stream()
                 .map(item -> item.getProduct().getPrice().multiply(BigDecimal.valueOf(item.getQuantity())))
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
-
         model.addAttribute("cartItems", cartItems);
         model.addAttribute("totalPrice", totalPrice);
         model.addAttribute("account", account);
