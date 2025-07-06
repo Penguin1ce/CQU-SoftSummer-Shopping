@@ -5,9 +5,11 @@ import com.alipay.api.internal.util.AlipaySignature;
 import com.example.entity.Account;
 import com.example.entity.AliPayDTO;
 import com.example.entity.Order;
+import com.example.entity.OrderShipping;
 import com.example.service.AliPayService;
 import com.example.service.CartService;
 import com.example.service.OrderService;
+import com.example.service.OrderShippingService;
 import com.mysql.cj.Session;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
@@ -36,6 +38,8 @@ public class PayController {
     private OrderService orderService;
     @Autowired
     private CartService cartService;
+    @Autowired
+    private OrderShippingService orderShippingService;
 
     @Value("${alipay.publicKey}")
     private String alipayPublicKey;
@@ -67,12 +71,16 @@ public class PayController {
         order.setDescription(description);
         Account account = (Account) session.getAttribute("Account");
         Order base_order = new Order();
+        OrderShipping orderShipping = orderShippingService.findByAid((long) account.getAid());
         base_order.setAid(account.getAid());  // 设置用户ID
         base_order.setOutTradeNo(order.getOut_trade_no());
         base_order.setSubject(order.getSubject());
         base_order.setTotalAmount(order.getTotal_amount());
         base_order.setDescription(order.getDescription());
-
+        base_order.setReceiverAddr(orderShipping.getReceiverAddr());
+        base_order.setReceiverName(orderShipping.getReceiverName());
+        base_order.setReceiverPhone(orderShipping.getReceiverPhone());
+        base_order.setReceiverEmail(orderShipping.getReceiverEmail());
         orderService.create(base_order);  // 保存订单到数据库
         System.out.println("用户" + account + "提交订单：" + order);
         cartService.clearCart(account.getAid());  // 清空购物车

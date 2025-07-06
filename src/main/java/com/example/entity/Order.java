@@ -31,4 +31,11 @@ public class Order {
     private LocalDateTime createdAt;
     private LocalDateTime paidAt;
     private String alipayTradeNo;
+    private String trackingNumber; // 物流单号
+    // 物流信息
+    private String receiverName;
+    private String receiverAddr;
+    private String receiverPhone;
+    private String receiverEmail;
+
 }

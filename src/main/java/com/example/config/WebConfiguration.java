@@ -25,6 +25,7 @@ import java.util.List;
         @ComponentScan("com.example.entity"),
         @ComponentScan("com.example.service"),
         @ComponentScan("com.example.config"),
+        @ComponentScan("com.example.util")
 })
 @MapperScan("com.example.mapper")
 public class WebConfiguration implements WebMvcConfigurer {

@@ -6,6 +6,7 @@ import org.apache.ibatis.annotations.*;
 
 import java.util.List;
 
+@Mapper
 public interface WishlistMapper {
 
     /** 插入：INSERT IGNORE 可以防止重复 */

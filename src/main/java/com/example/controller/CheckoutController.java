@@ -2,7 +2,9 @@ package com.example.controller;
 
 import com.example.entity.Account;
 import com.example.entity.CartItem;
+import com.example.entity.OrderShipping;
 import com.example.service.CartService;
+import com.example.service.OrderShippingService;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -17,6 +19,9 @@ public class CheckoutController {
     @Autowired
     CartService cartService;
 
+    @Autowired
+    OrderShippingService orderShippingService;
+
     @GetMapping("/checkout")
     public String checkout(HttpSession session, Model model) {
         Account account = (Account) session.getAttribute("Account");
@@ -30,6 +35,9 @@ public class CheckoutController {
         model.addAttribute("cartItems", cartItems);
         model.addAttribute("totalPrice", totalPrice);
         model.addAttribute("account", account);
+        //需要填入地址信息address
+        OrderShipping orderShipping = orderShippingService.findByAid((long) account.getAid());
+        model.addAttribute("orderShipping", orderShipping);
         // 返回结账页面的视图名称
         return "checkout";
     }

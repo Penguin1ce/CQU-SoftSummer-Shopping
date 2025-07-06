@@ -66,46 +66,41 @@
                 <div class="col-xl-6 col-lg-6">
                     <div class="card">
                         <div class="card-header">
-                            <h4>填写地址</h4>
+                            <h4>邮寄地址</h4>
                         </div>
                         <div class="card-body">
-                            <form action="/shipping/submit" method="post">
-                                <div class="row">
-                                    <div class="col-xl-6 col-lg-6">
-                                        <div class="form-group">
-                                            <label for="text-input" class="col-form-label">姓名</label>
-                                            <input class="form-control" type="text" placeholder="请输入姓名"
-                                                   name="receiverName">
-                                        </div>
-                                    </div>
-                                    <div class="col-xl-6 col-lg-6">
-                                        <div class="form-group">
-                                            <label for="text-input" class="col-form-label">地址</label>
-                                            <input class="form-control" type="text" placeholder="请输入地址"
-                                                   name="receiverAddr">
-                                        </div>
+                            <div class="row">
+                                <div class="col-xl-6 col-lg-6">
+                                    <div class="form-group">
+                                        <label class="col-form-label">姓名</label>
+                                        <input class="form-control" type="text" th:value="${orderShipping.receiverName}"
+                                               readonly>
                                     </div>
                                 </div>
-                                <div class="row">
-                                    <div class="col-xl-6 col-lg-6">
-                                        <div class="form-group">
-                                            <label for="text-input" class="col-form-label">手机号</label>
-                                            <input class="form-control" type="text" placeholder="请输入手机号"
-                                                   name="receiverPhone">
-                                        </div>
-                                    </div>
-                                    <div class="col-xl-6 col-lg-6">
-                                        <div class="form-group">
-                                            <label for="text-input" class="col-form-label">电子邮箱</label>
-                                            <input class="form-control" type="text" placeholder="请输入电子邮箱"
-                                                   name="receiverEmail">
-                                        </div>
+                                <div class="col-xl-6 col-lg-6">
+                                    <div class="form-group">
+                                        <label class="col-form-label">地址</label>
+                                        <input class="form-control" type="text" th:value="${orderShipping.receiverAddr}"
+                                               readonly>
                                     </div>
                                 </div>
-                                <div class="form-group mb-0">
-                                    <button class="btn btn-primary squer-btn mt-2 mr-2" type="submit">提交地址</button>
+                            </div>
+                            <div class="row">
+                                <div class="col-xl-6 col-lg-6">
+                                    <div class="form-group">
+                                        <label class="col-form-label">手机号</label>
+                                        <input class="form-control" type="text" th:value="${orderShipping.receiverPhone}"
+                                               readonly>
+                                    </div>
                                 </div>
-                            </form>
+                                <div class="col-xl-6 col-lg-6">
+                                    <div class="form-group">
+                                        <label class="col-form-label">电子邮箱</label>
+                                        <input class="form-control" type="text" th:value="${orderShipping.receiverEmail}"
+                                               readonly>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>

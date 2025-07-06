@@ -1,11 +1,14 @@
 package com.example.service.impl;
 
 import com.example.entity.Order;
+import com.example.entity.OrderShipping;
 import com.example.mapper.OrderMapper;
 import com.example.service.OrderService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -30,5 +33,16 @@ public class OrderServiceImpl implements OrderService {
     public boolean markPaid(String outTradeNo, String alipayTradeNo) {
         return orderMapper.markPaid(outTradeNo, alipayTradeNo) == 1;
     }
+
+    @Override
+    public List<Order> findByAccountId(Integer accountId) {
+        return orderMapper.findByAccountId(accountId);
+    }
+
+    @Override
+    public Order findById(Long id) {
+        return orderMapper.findById(id);
+    }
+
 }
 

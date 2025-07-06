@@ -18,10 +18,10 @@ public class HomeController {
 //        return "wishlist";
 //    }
 
-    @RequestMapping("/orders")
-    public String orders() {
-        return "orders";
-    }
+//    @RequestMapping("/orders")
+//    public String orders() {
+//        return "orders";
+//    }
 
     @RequestMapping("/profile")
     public String profile() {
