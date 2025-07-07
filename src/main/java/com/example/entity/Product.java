@@ -47,4 +47,6 @@ public class Product {
      * 图片存储的位置
      **/
     private String image_url;
+
+    private Integer categoryId;
 }

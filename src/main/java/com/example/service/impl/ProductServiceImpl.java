@@ -1,5 +1,6 @@
 package com.example.service.impl;
 
+import com.example.entity.PageDTO;
 import com.example.entity.Product;
 import com.example.mapper.ProductMapper;
 import com.example.service.ProductService;
@@ -34,4 +35,15 @@ public class ProductServiceImpl implements ProductService {
     public String getDetailById(int productId) {
         return productMapper.getDetailById(productId);
     }
+
+    @Override
+    public PageDTO<Product> queryPage(int page, int size, String keyword, Integer categoryId) {
+        int offset = (page - 1) * size;
+        List<Product> list =
+                productMapper.pageQuery(keyword, categoryId, size, offset);
+        long total = productMapper.count(keyword, categoryId);
+
+        return new PageDTO<>(list, page, size, total);
+    }
+
 }

@@ -44,5 +44,10 @@ public class OrderServiceImpl implements OrderService {
         return orderMapper.findById(id);
     }
 
+    @Override
+    public Order findByAidAndId(Integer aid, Long id) {
+        return orderMapper.findByAidandid(aid, id);
+    }
+
 }
 

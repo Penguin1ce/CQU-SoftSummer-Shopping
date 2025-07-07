@@ -68,35 +68,87 @@
                         <div class="int-sidebar-box">
                             <h4>搜索商品</h4>
                             <div class="int-search-btn">
-                                <div class="input-group">
-                                    <input type="text" placeholder="Search...">
-                                    <script type="text/javascript" th:src="@{/static/js/main.js}"></script>
-                                    <div class="input-group-append" onclick="find('商品名')">
-                                        <button type="button">
-                                            <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 30.239 30.239"
-                                                 width="18" height="18">
-                                                <g>
-                                                    <g>
-                                                        <path d="M20.194,3.46c-4.613-4.613-12.121-4.613-16.734,0c-4.612,4.614-4.612,12.121,0,16.735   c4.108,4.107,10.506,4.547,15.116,1.34c0.097,0.459,0.319,0.897,0.676,1.254l6.718,6.718c0.979,0.977,2.561,0.977,3.535,0   c0.978-0.978,0.978-2.56,0-3.535l-6.718-6.72c-0.355-0.354-0.794-0.577-1.253-0.674C24.743,13.967,24.303,7.57,20.194,3.46z    M18.073,18.074c-3.444,3.444-9.049,3.444-12.492,0c-3.442-3.444-3.442-9.048,0-12.492c3.443-3.443,9.048-3.443,12.492,0   C21.517,9.026,21.517,14.63,18.073,18.074z"
-                                                              data-original="#000000" class="active-path"
-                                                              data-old_color="#000000" fill="#ffffff"></path>
-                                                    </g>
-                                                </g>
-                                            </svg>
+                                <form th:action="@{/product}" method="get" class="w-100">
+                                    <div class="input-group flex-nowrap">
+                                        <!-- 搜索框 -->
+                                        <input class="form-control"
+                                               type="text"
+                                               name="keyword"
+                                               th:value="${keyword}"
+                                               placeholder="搜索商品…"/>
+
+                                        <!-- 保留当前分类 -->
+                                        <input type="hidden" name="categoryId" th:value="${categoryId}"/>
+
+                                        <!-- 搜索按钮：直接放在 input-group 内，不再用 input-group-append -->
+                                        <button class="btn btn-primary" type="submit" style="flex-shrink:0;">
+                                            <i class="fa fa-search"></i>
+                                        </button>
+                                        <!-- 清除按钮：仅在有筛选条件时显示 -->
+                                        <button class="btn btn-outline-secondary" type="button"
+                                                th:if="${keyword != null or categoryId != null}"
+                                                th:onclick="'location.href=\'' + @{/product} + '\';'"
+                                                style="flex-shrink:0;">
+                                            <i class="fa fa-times"></i> <!-- × 图标 -->
                                         </button>
                                     </div>
-                                </div>
+                                </form>
                             </div>
                         </div>
+                        <div class="int-sidebar-box recent-blog-one">
+                            <h4>分类</h4>
+                            <div class="int-blog-category-mini">
+                                <ul>
+                                    <!-- ★ 全部 -->
+                                    <li>
+                                        <a th:href="@{/product(keyword=${keyword})}">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="12px" height="8px">
+                                                <path fill-rule="evenodd"
+                                                      d="M0.038,4.720 L6.164,4.710 C6.558,4.710 6.878,4.392 6.878,3.999 L6.878,2.016
+                                 L9.967,3.999 L5.777,6.688 C5.445,6.901 5.349,7.342 5.563,7.673
+                                 C5.777,8.004 6.219,8.099 6.551,7.886 L11.673,4.597
+                                 C11.877,4.466 12.000,4.241 12.000,3.999
+                                 C12.000,3.756 11.877,3.531 11.673,3.400
+                                 L6.551,0.112 C6.331,-0.030 6.051,-0.040 5.822,0.085
+                                 C5.592,0.210 5.449,0.449 5.449,0.710 L5.449,3.286 L0.000,3.286"/>
+                                            </svg>
+                                            All
+                                        </a>
+                                        <span th:text="${#numbers.formatInteger(categories.size(), 0)}">0</span>
+                                    </li>
 
+                                    <!-- ★ 动态类别 -->
+                                    <li th:each="cat : ${categories}">
+                                        <a th:href="@{/product(categoryId=${cat.id}, keyword=${keyword})}"
+                                           th:classappend="${cat.id == categoryId} ? 'text-primary fw-bold'">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="12px" height="8px">
+                                                <path fill-rule="evenodd"
+                                                      d="M0.038,4.720 L6.164,4.710 C6.558,4.710 6.878,4.392 6.878,3.999 L6.878,2.016
+                                 L9.967,3.999 L5.777,6.688 C5.445,6.901 5.349,7.342 5.563,7.673
+                                 C5.777,8.004 6.219,8.099 6.551,7.886 L11.673,4.597
+                                 C11.877,4.466 12.000,4.241 12.000,3.999
+                                 C12.000,3.756 11.877,3.531 11.673,3.400
+                                 L6.551,0.112 C6.331,-0.030 6.051,-0.040 5.822,0.085
+                                 C5.592,0.210 5.449,0.449 5.449,0.710 L5.449,3.286 L0.000,3.286"/>
+                                            </svg>
+                                            <span th:text="${cat.name}">类别</span>
+                                        </a>
+                                        <!--                                        <span th:text="${cat.prodCount}">0</span>-->
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
                     </div>
                 </div>
+                <!-- ======== Category Sidebox ======== -->
+
+
                 <div class="col-xl-9 col-lg-8 col-md-8 col-sm-12">
                     <div class="main-product-grid">
                         <ul>
                             <!-- 遍历 products 列表，每个 product 对象包含 id, sku, name, description, price, stockQuantity, imgUrls -->
                             <!--/*@thymesVar id="products" type=""*/-->
-                            <li th:each="product : ${products}">
+                            <li th:each="product : ${page.records}">
                                 <div class="product-grid">
                                     <div class="product-item">
                                         <img th:src="@{/static/picture/{fn}(fn=${product.image_url})}"
@@ -153,21 +205,41 @@
 
                     </div>
                     <div class="card-footer pt-0">
-                        <nav class="d-inline-block">
-                            <ul class="pagination mb-0 ">
-                                <li class="page-item disabled ">
-                                    <a class="page-link" href="javascript:void(0);" tabindex="-1"><i
-                                            class="fas fa-chevron-left"></i></a>
+                        <nav aria-label="Page navigation">
+                            <ul class="pagination mb-0">
+                                <!-- 上一页 -->
+                                <li class="page-item" th:classappend="${page.pageNum==1}? 'disabled'">
+                                    <a class="page-link"
+                                       th:href="@{/product(page=${page.pageNum-1},
+                                   size=${page.pageSize},
+                                   keyword=${keyword},
+                                   categoryId=${categoryId})}">
+                                        <i class="fas fa-chevron-left"></i>
+                                    </a>
                                 </li>
-                                <li class="page-item active "><a class="page-link " href="javascript:void(0); ">1</a>
+
+                                <!-- 中间页码（当前±2） -->
+                                <li th:each="i : ${#numbers.sequence(T(java.lang.Math).max(1,page.pageNum-2),
+                                             T(java.lang.Math).min(page.pages,page.pageNum+2))}"
+                                    class="page-item"
+                                    th:classappend="${i==page.pageNum}? 'active'">
+                                    <a class="page-link"
+                                       th:href="@{/product(page=${i},
+                                   size=${page.pageSize},
+                                   keyword=${keyword},
+                                   categoryId=${categoryId})}"
+                                       th:text="${i}">1</a>
                                 </li>
-                                <li class="page-item ">
-                                    <a class="page-link " href="javascript:void(0); ">2</a>
-                                </li>
-                                <li class="page-item "><a class="page-link " href="javascript:void(0); ">3</a></li>
-                                <li class="page-item ">
-                                    <a class="page-link " href="javascript:void(0); "><i
-                                            class="fas fa-chevron-right "></i></a>
+
+                                <!-- 下一页 -->
+                                <li class="page-item" th:classappend="${page.pageNum==page.pages}? 'disabled'">
+                                    <a class="page-link"
+                                       th:href="@{/product(page=${page.pageNum+1},
+                                   size=${page.pageSize},
+                                   keyword=${keyword},
+                                   categoryId=${categoryId})}">
+                                        <i class="fas fa-chevron-right"></i>
+                                    </a>
                                 </li>
                             </ul>
                         </nav>

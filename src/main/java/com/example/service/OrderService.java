@@ -17,4 +17,5 @@ public interface OrderService {
 
     Order findById(Long id);
 
+    Order findByAidAndId(Integer aid, Long id); // 新增方法，根据用户ID和订单ID查询订单
 }

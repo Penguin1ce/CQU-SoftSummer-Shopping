@@ -91,5 +91,21 @@ public interface OrderMapper {
             @Result(column = "receiver_email", property = "receiverEmail"),
     })
     Order findById(@Param("id") Long id);
+
+    @Select("SELECT * FROM order_info WHERE aid = #{aid} AND id = #{id}")
+    @Results({
+            @Result(column = "id", property = "id"),
+            @Result(column = "out_trade_no", property = "outTradeNo"),
+            @Result(column = "total_amount", property = "totalAmount"),
+            @Result(column = "created_at", property = "createdAt"),
+            @Result(column = "paid_at", property = "paidAt"),
+            @Result(column = "alipay_trade_no", property = "alipayTradeNo"),
+            @Result(column = "tracking_number", property = "trackingNumber"),
+            @Result(column = "receiver_name", property = "receiverName"),
+            @Result(column = "receiver_addr", property = "receiverAddr"),
+            @Result(column = "receiver_phone", property = "receiverPhone"),
+            @Result(column = "receiver_email", property = "receiverEmail"),
+    })
+    Order findByAidandid(@Param("aid") Integer aid, @Param("id") Long id); // 新增方法，根据用户ID和订单ID查询订单
 }
 

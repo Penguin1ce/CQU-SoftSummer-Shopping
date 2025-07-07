@@ -29,15 +29,15 @@ public class OrderController {
                               HttpSession session,
                               Model model) {
         // 可选权限校验：只让当前登录用户查自己的订单
-        Object accountObj = session.getAttribute("Account");
-        if (accountObj == null) return "redirect:/login";
+        Account account = (Account) session.getAttribute("Account");
+        if (account == null) return "redirect:/login";
+        Order order = orderService.findByAidAndId(account.getAid(), id);
 
-        Order order = orderService.findById(id);
         if (order == null) {
             model.addAttribute("error", "订单不存在");
             return "error"; // 你可以换成统一的错误页面
         }
-
+        order.setPayStatus("已支付");
         model.addAttribute("order", order);
         return "order-detail"; // 对应 order-detail.html 页面
     }

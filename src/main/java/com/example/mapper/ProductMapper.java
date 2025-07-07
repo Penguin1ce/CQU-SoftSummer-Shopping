@@ -41,4 +41,42 @@ public interface ProductMapper {
     @Select("SELECT * FROM product WHERE id = #{id}")
     Product selectProductById(@Param("id") int id);
 
+    @Select("""
+                <script>
+                SELECT id, sku, name, description, price, stock_quantity,
+                       image_url, category_id, created_at, updated_at
+                  FROM product
+                <where>
+                    <if test='keyword != null and keyword != ""'>
+                        AND name LIKE CONCAT('%', #{keyword}, '%')
+                    </if>
+                    <if test='categoryId != null'>
+                        AND category_id = #{categoryId}
+                    </if>
+                </where>
+                ORDER BY id DESC
+                LIMIT #{size} OFFSET #{offset}
+                </script>
+            """)
+    List<Product> pageQuery(@Param("keyword") String keyword,
+                            @Param("categoryId") Integer categoryId,
+                            @Param("size") int size,
+                            @Param("offset") int offset);
+
+    @Select("""
+                <script>
+                SELECT COUNT(*) FROM product
+                <where>
+                    <if test='keyword != null and keyword != ""'>
+                        AND name LIKE CONCAT('%', #{keyword}, '%')
+                    </if>
+                    <if test='categoryId != null'>
+                        AND category_id = #{categoryId}
+                    </if>
+                </where>
+                </script>
+            """)
+    long count(@Param("keyword") String keyword,
+               @Param("categoryId") Integer categoryId);
+
 }

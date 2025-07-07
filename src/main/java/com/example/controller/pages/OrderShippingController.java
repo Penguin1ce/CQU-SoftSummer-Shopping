@@ -4,6 +4,7 @@ import com.example.entity.Account;
 import com.example.entity.OrderShipping;
 import com.example.service.OrderShippingService;
 import jakarta.servlet.http.HttpSession;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.stereotype.Service;
@@ -13,6 +14,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
+@Slf4j
 @Controller
 public class OrderShippingController {
 
@@ -31,7 +33,7 @@ public class OrderShippingController {
         if (shipping == null) {
             shipping = new OrderShipping();
         }
-        System.out.println("回显收货信息：" + shipping);
+        log.info(String.valueOf(shipping));
         model.addAttribute("orderShipping", shipping);
         return "profile";
     }
