@@ -8,7 +8,7 @@ import org.springframework.stereotype.Component;
 @Getter
 @Setter
 @Accessors(chain = true)
-public class User {
+public class TemUser {
     String uid;
     String name;
     String email;
