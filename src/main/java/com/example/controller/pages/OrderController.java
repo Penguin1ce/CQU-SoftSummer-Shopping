@@ -36,12 +36,14 @@ public class OrderController {
         Account account = userService.findByEmail(userDetails.getUsername());
         if (account == null) return "redirect:/login";
         Order order = orderService.findByAidAndId(account.getAid(), id);
-
-        if (order == null) {
-            model.addAttribute("error", "订单不存在");
-            return "error"; // 你可以换成统一的错误页面
+        //如果权限为ROLE_ADMIN，则可以查看所有订单
+        if (order == null && userDetails.getAuthorities().stream()
+                .anyMatch(auth -> auth.getAuthority().equals("ROLE_ADMIN"))) {
+            order = orderService.findById(id);
         }
-        order.setPayStatus("已支付");
+        if (order != null) {
+            order.setPayStatus("已支付");
+        }
         model.addAttribute("order", order);
         return "order-detail"; // 对应 order-detail.html 页面
     }

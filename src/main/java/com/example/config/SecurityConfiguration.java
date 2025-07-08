@@ -5,6 +5,8 @@ import com.example.handler.CustomAuthenticationSuccessHandler;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.annotation.method.configuration.EnableGlobalMethodSecurity;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
@@ -20,6 +22,8 @@ import java.util.List;
 
 @Configuration
 @EnableWebSecurity   //开启WebSecurity相关功能
+@EnableMethodSecurity  // Spring Security 6.x 用这个启用 @PreAuthorize
+
 public class SecurityConfiguration {
     @Bean
     public PasswordEncoder passwordEncoder() {

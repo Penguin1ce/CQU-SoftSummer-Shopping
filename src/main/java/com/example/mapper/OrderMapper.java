@@ -4,7 +4,9 @@ package com.example.mapper;
 import com.example.entity.Order;
 import org.apache.ibatis.annotations.*;
 
+import java.math.BigDecimal;
 import java.util.List;
+import java.util.Map;
 
 @Mapper       // or @Repository
 public interface OrderMapper {
@@ -107,5 +109,65 @@ public interface OrderMapper {
             @Result(column = "receiver_email", property = "receiverEmail"),
     })
     Order findByAidandid(@Param("aid") Integer aid, @Param("id") Long id); // 新增方法，根据用户ID和订单ID查询订单
+
+    @Select("SELECT COUNT(*) FROM order_info")
+    int getCount(); // 查询订单总数
+
+    @Select("SELECT COUNT(*) FROM order_info WHERE tracking_number IS NULL AND pay_status = 'PAID' AND created_at >= DATE_SUB(NOW(), INTERVAL 7 DAY)")
+    int getAllUnshippedCount(); // 查询未发货的订单总数，假设未发货的订单是指没有填写物流单号且支付状态为已支付的订单
+
+    @Select("""
+                SELECT IFNULL(SUM(total_amount), 0)
+                FROM order_info
+                WHERE pay_status = 'PAID'
+                  AND DATE(paid_at) = CURDATE()
+            """)
+    BigDecimal getTodayRevenue(); // 今日收入
+
+    @Select("""
+                SELECT DATE(paid_at) AS date, IFNULL(SUM(total_amount), 0) AS total
+                FROM order_info
+                WHERE pay_status = 'PAID'
+                  AND DATE(paid_at) >= CURDATE() - INTERVAL 4 DAY
+                GROUP BY DATE(paid_at)
+                ORDER BY DATE(paid_at)
+            """)
+    @MapKey("date")
+    List<Map<String, Object>> getLast5DaysRevenue();//获得前5日的营收
+
+    @Select("""
+                SELECT DATE(paid_at) AS date, COUNT(*) AS count
+                FROM order_info
+                WHERE pay_status = 'PAID'
+                  AND DATE(paid_at) >= CURDATE() - INTERVAL 4 DAY
+                GROUP BY DATE(paid_at)
+                ORDER BY DATE(paid_at)
+            """)
+    List<Map<String, Object>> getLast5DaysOrderCount();//获得前5日的订单数量
+
+    @Select("SELECT * FROM order_info WHERE order_info.pay_status = 'PAID' ORDER BY created_at DESC")
+    @Results({
+            @Result(column = "id", property = "id"),
+            @Result(column = "out_trade_no", property = "outTradeNo"),
+            @Result(column = "aid", property = "aid"),
+            @Result(column = "subject", property = "subject"),
+            @Result(column = "total_amount", property = "totalAmount"),
+            @Result(column = "description", property = "description"),
+            @Result(column = "timeout_express", property = "timeoutExpress"),
+            @Result(column = "product_code", property = "productCode"),
+            @Result(column = "pay_status", property = "payStatus"),
+            @Result(column = "alipay_trade_no", property = "alipayTradeNo"),
+            @Result(column = "created_at", property = "createdAt"),
+            @Result(column = "paid_at", property = "paidAt"),
+            @Result(column = "receiver_name", property = "receiverName"),
+            @Result(column = "receiver_addr", property = "receiverAddr"),
+            @Result(column = "receiver_phone", property = "receiverPhone"),
+            @Result(column = "receiver_email", property = "receiverEmail"),
+            @Result(column = "tracking_number", property = "trackingNumber")
+    })
+    List<Order> findAllOrders();// 查询所有订单，按创建时间降序排列
+
+    @Update("UPDATE order_info SET tracking_number = #{trackingNumber} WHERE id = #{id}")
+    int updateTrackingNumber(@Param("id") Long id, @Param("trackingNumber") String trackingNumber); // 更新物流单号
 }
 

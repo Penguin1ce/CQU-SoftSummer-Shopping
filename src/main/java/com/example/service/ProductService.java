@@ -19,4 +19,6 @@ public interface ProductService {
     String getDetailById(int productId);
 
     PageDTO<Product> queryPage(int page, int size, String keyword, Integer categoryId);
+
+    int getProductCount();// 查询商品总数
 }

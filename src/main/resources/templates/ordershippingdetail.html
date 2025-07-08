@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<!--[if IE 8]>
+<html lang="en" class="ie8 no-js"> <![endif]-->
+<!--[if IE 9]>
+<html lang="en" class="ie9 no-js"> <![endif]-->
+<!--[if !IE]><!-->
+<html lang="zxx" xmlns:th="http://www.thymeleaf.org">
+<!--<![endif]-->
+<!-- Begin Head -->
+
+<head>
+    <title>淘宝</title>
+    <link rel="icon" th:href="@{/static/favicon.ico}" type="image/x-icon"/>
+
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta name="description" content="">
+    <meta name="keywords" content="">
+    <meta name="author" content="">
+    <meta name="MobileOptimized" content="320">
+    <!-- Required Start Style -->
+    <link rel="stylesheet" type="text/css" href="/static/css/fonts.css">
+    <link rel="stylesheet" type="text/css" href="/static/css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="/static/css/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="/static/css/icofont.min.css">
+    <!--Page Specific Style -->
+    <link rel="stylesheet" type="text/css" href="/static/css/nice-select.css">
+
+    <!-- Custom Style -->
+    <link rel="stylesheet" type="text/css" href="/static/css/style.css">
+    <link rel="stylesheet" id="theme-change" type="text/css" href="">
+</head>
+
+<body>
+<div class="loader">
+    <div class="spinner">
+        <img src="/static/picture/loader.gif" alt="">
+    </div>
+</div>
+<!-- Main Body -->
+<div class="page-wrapper">
+    <!-- Header Start -->
+    <div th:replace="~{header.html::title}"></div>
+    <!-- Sidebar Start -->
+    <div th:replace="~{header.html::sidebar}"></div>
+
+    <!-- Container Start -->
+    <div class="page-wrapper">
+        <div class="main-content">
+            <!-- Page Title Start -->
+            <div class="row">
+                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
+                    <div class="page-title-wrapper">
+                        <div class="page-title-box">
+                            <h4 class="page-title">发货</h4>
+                        </div>
+                        <div class="breadcrumb-list">
+                            <ul>
+                                <li class="breadcrumb-link">
+                                    <a href="javascript:void(0);"><i class="fas fa-home mr-2"></i>淘宝</a>
+                                </li>
+                                <li class="breadcrumb-link active">填写发货单</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- From Start -->
+            <div class="from-wrapper">
+                <div class="row">
+                    <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h4>物流表单</h4>
+                                <p class="card-desc">请填写物流信息表单 <code>注意根据物流单号查询</code></p>
+                            </div>
+                            <div class="card-body">
+                                <form th:action="@{/admin/doShip}" method="post">
+                                    <input type="hidden" name="id" th:value="${order.id}"/>
+
+                                    <h5 class="from-title mb-1">物流信息填写</h5>
+                                    <div class="row">
+
+                                        <!-- 收货人姓名（只读） -->
+                                        <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12">
+                                            <div class="form-group">
+                                                <label class="col-form-label">收货人姓名</label>
+                                                <input class="form-control" type="text" th:value="${order.receiverName}"
+                                                       readonly/>
+                                            </div>
+                                        </div>
+
+                                        <!-- 电话（只读） -->
+                                        <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12">
+                                            <div class="form-group">
+                                                <label class="col-form-label">收货人电话</label>
+                                                <input class="form-control" type="text"
+                                                       th:value="${order.receiverPhone}" readonly/>
+                                            </div>
+                                        </div>
+
+                                        <!-- 地址（只读） -->
+                                        <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12">
+                                            <div class="form-group">
+                                                <label class="col-form-label">收货详细地址</label>
+                                                <input class="form-control" type="text" th:value="${order.receiverAddr}"
+                                                       readonly/>
+                                            </div>
+                                        </div>
+
+                                        <!-- 邮箱（只读） -->
+                                        <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12">
+                                            <div class="form-group">
+                                                <label class="col-form-label">电子邮箱</label>
+                                                <input class="form-control" type="text"
+                                                       th:value="${order.receiverEmail}" readonly/>
+                                            </div>
+                                        </div>
+
+                                        <!-- 可编辑：物流单号 -->
+                                        <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12">
+                                            <div class="form-group">
+                                                <label class="col-form-label">物流单号</label>
+                                                <input class="form-control" type="text" name="trackingNumber"
+                                                       placeholder="输入物流单号：SF..." required/>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                    <button class="btn btn-success mt-3" type="submit">提交发货</button>
+                                </form>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Required Script -->
+<script src="/static/js/jquery.min.js"></script>
+<script src="/static/js/bootstrap.min.js"></script>
+
+<!-- Page Specific Script -->
+<script src="/static/js/nice-select.min.js"></script>
+
+<!-- Custom Script -->
+<script src="/static/js/custom.js"></script>
+</body>
+
+</html>

@@ -3,7 +3,10 @@ package com.example.service;
 import com.example.entity.Order;
 import com.example.entity.OrderShipping;
 
+import java.math.BigDecimal;
+import java.math.BigInteger;
 import java.util.List;
+import java.util.Map;
 
 public interface OrderService {
 
@@ -18,4 +21,20 @@ public interface OrderService {
     Order findById(Long id);
 
     Order findByAidAndId(Integer aid, Long id); // 新增方法，根据用户ID和订单ID查询订单
+
+    int getCount();
+
+    //获得未发货的订单总数
+    int getAllUnshippedCount();
+
+    BigDecimal getTodayIncome();
+
+    Map<String, BigDecimal> getLast5DaysRevenue();
+
+    Map<String, Integer> getLast5DaysOrderCount();
+
+    List<Order> findAllOrders();
+
+    int updateTrackingNumber(Long id, String trackingNumber);
+
 }

@@ -46,4 +46,9 @@ public class ProductServiceImpl implements ProductService {
         return new PageDTO<>(list, page, size, total);
     }
 
+    @Override
+    public int getProductCount() {
+        return productMapper.getProductCount();
+    }
+
 }

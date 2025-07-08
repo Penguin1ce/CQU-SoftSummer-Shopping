@@ -4,7 +4,8 @@
 <!--[if IE 9]>
 <html lang="en" class="ie9 no-js"> <![endif]-->
 <!--[if !IE]><!-->
-<html lang="zxx" xmlns:th="http://www.thymeleaf.org">
+<html lang="zxx" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <!--<![endif]-->
 <!-- Begin Head -->
 
@@ -18,18 +19,20 @@
     <meta name="author" content="">
     <meta name="MobileOptimized" content="320">
     <!--Start Style -->
-    <link rel="stylesheet" type="text/css" href="static/css/fonts.css">
-    <link rel="stylesheet" type="text/css" href="static/css/bootstrap.min.css">
-    <link rel="stylesheet" type="text/css" href="static/css/font-awesome.min.css">
-    <link rel="stylesheet" type="text/css" href="static/css/icofont.min.css">
-    <link rel="stylesheet" type="text/css" href="static/css/style.css">
+    <link rel="stylesheet" type="text/css" href="../static/css/fonts.css">
+    <link rel="stylesheet" type="text/css" href="../static/css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="../static/css/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="../static/css/icofont.min.css">
+    <link rel="stylesheet" type="text/css" href="../static/css/style.css">
     <link rel="stylesheet" id="theme-change" type="text/css" href="">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
 </head>
 
 <body>
 <div class="loader">
     <div class="spinner">
-        <img src="static/picture/loader.gif" alt="">
+        <img src="../static/picture/loader.gif" alt="">
     </div>
 </div>
 <!-- Main Body -->
@@ -51,9 +54,9 @@
                         <div class="breadcrumb-list">
                             <ul>
                                 <li class="breadcrumb-link">
-                                    <a href="/shopping/home"><i class="fas fa-home mr-2"></i>淘宝</a>
+                                    <a href="/shopping/home"><i class="fas fa-home mr-2"></i>仓库总览</a>
                                 </li>
-                                <li class="breadcrumb-link active">欢迎👏</li>
+                                <li class="breadcrumb-link active">欢迎管理员登录👏</li>
                             </ul>
                         </div>
                     </div>
@@ -147,8 +150,10 @@
                                     </svg>
                             </div>
                             <div class="icon-info-text">
-                                <h5 class="ad-title">Happy Customers</h5>
-                                <h4 class="ad-card-title">66k</h4>
+                                <h5 class="ad-title">已注册用户</h5>
+                                <h4 class="ad-card-title">
+                                    <span th:text="${totalUsers}">0</span>
+                                </h4>
                             </div>
                         </div>
                     </div>
@@ -165,8 +170,10 @@
                                 </svg>
                             </div>
                             <div class="icon-info-text">
-                                <h5 class="ad-title">Daily Orders</h5>
-                                <h4 class="ad-card-title">15k</h4>
+                                <h5 class="ad-title">订单总数</h5>
+                                <h4 class="ad-card-title">
+                                    <span th:text="${totalOrders}">0</span>
+                                </h4>
                             </div>
                         </div>
                     </div>
@@ -187,8 +194,10 @@
                                 </svg>
                             </div>
                             <div class="icon-info-text">
-                                <h5 class="ad-title">Total Sales</h5>
-                                <h4 class="ad-card-title">420k</h4>
+                                <h5 class="ad-title">急需发货订单数量</h5>
+                                <h4 class="ad-card-title">
+                                    <span th:text="${totalUnshippedOrders}">0</span>
+                                </h4>
                             </div>
                         </div>
                     </div>
@@ -212,8 +221,10 @@
                                 </svg>
                             </div>
                             <div class="icon-info-text">
-                                <h5 class="ad-title">Total Revenue</h5>
-                                <h4 class="ad-card-title">10k</h4>
+                                <h5 class="ad-title">商品总数</h5>
+                                <h4 class="ad-card-title">
+                                    <span th:text="${totalProducts}">0</span>
+                                </h4>
                             </div>
                         </div>
                     </div>
@@ -221,35 +232,81 @@
             </div>
             <!-- Revanue Status Start -->
             <div class="row">
-                <div class="col-xl-12 col-lg-12 col-md-12">
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12">
+                    <!-- 左边图表：营收 -->
+                    <div class="card chart-card">
+                        <canvas id="revenueChart" width="100%" height="100"></canvas>
+                    </div>
                 </div>
-            </div>
-        </div>
-        <!-- Products Orders Start -->
-        <div class="row">
-            <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12">
+                    <!-- 右边图表：订单 -->
+                    <div class="card chart-card">
+                        <canvas id="orderChart" width="100%" height="100"></canvas>
+                    </div>
+                </div>
+                <script th:inline="javascript">
+                    const labels = /*[[${labels}]]*/ [];
+                    const revenueValues = /*[[${values}]]*/ [];
+                    const orderValues = /*[[${orderValues}]]*/ [];
+
+                    new Chart(document.getElementById('revenueChart'), {
+                        type: 'line',
+                        data: {
+                            labels: labels,
+                            datasets: [{
+                                label: '每日收入（元）',
+                                data: revenueValues,
+                                borderWidth: 2,
+                                borderColor: 'blue',
+                                backgroundColor: 'lightblue',
+                                fill: false,
+                                tension: 0.3
+                            }]
+                        }
+                    });
+
+                    new Chart(document.getElementById('orderChart'), {
+                        type: 'line',
+                        data: {
+                            labels: labels,
+                            datasets: [{
+                                label: '每日订单数',
+                                data: orderValues,
+                                borderWidth: 2,
+                                borderColor: 'green',
+                                backgroundColor: 'lightgreen',
+                                fill: false,
+                                tension: 0.3
+                            }]
+                        }
+                    });
+                </script>
+
 
             </div>
         </div>
-        <div class="ad-footer-btm">
-            <p>Copyright &copy; 2025.重庆大学 All rights reserved.<a target="_blank"></a>
-            </p>
+    </div>
+    <!-- Products Orders Start -->
+    <div class="row">
+        <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
+
         </div>
     </div>
+</div>
 </div>
 
 <!-- Color Setting -->
 <!-- Script Start -->
-<script src="static/js/jquery.min.js"></script>
-<script src="static/js/popper.min.js"></script>
-<script src="static/js/bootstrap.min.js"></script>
-<script src="static/js/swiper.min.js"></script>
-<script src="static/js/apexcharts.min.js"></script>
-<script src="static/js/control-chart-apexcharts.js"></script>
+<script src="../static/js/jquery.min.js"></script>
+<script src="../static/js/popper.min.js"></script>
+<script src="../static/js/bootstrap.min.js"></script>
+<script src="../static/js/swiper.min.js"></script>
+<script src="../static/js/apexcharts.min.js"></script>
+<script src="../static/js/control-chart-apexcharts.js"></script>
 <!-- Page Specific -->
-<script src="static/js/nice-select.min.js"></script>
+<script src="../static/js/nice-select.min.js"></script>
 <!-- Custom Script -->
-<script src="static/js/custom.js"></script>
+<script src="../static/js/custom.js"></script>
 </body>
 
 </html>

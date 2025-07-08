@@ -79,4 +79,7 @@ public interface ProductMapper {
     long count(@Param("keyword") String keyword,
                @Param("categoryId") Integer categoryId);
 
+    @Select("SELECT COUNT(*) FROM product")
+    int getProductCount(); // 查询商品总数
+
 }

@@ -24,7 +24,7 @@ public class UserServiceImpl implements UserService {
         System.out.println(account);
         return User.withUsername(account.getEmail())
                 .password(account.getPassword())
-                .authorities(account.getRole())
+                .authorities("ROLE_" + account.getRole().replace("ROLE_", "")) // 强制加上前缀
                 .build();
 
     }
@@ -32,5 +32,10 @@ public class UserServiceImpl implements UserService {
     @Override
     public Account findByEmail(String email) {
         return userMapper.findByEmail(email);
+    }
+
+    @Override
+    public int getNumberOfUsers() {
+        return userMapper.getNumberOfUsers();
     }
 }
