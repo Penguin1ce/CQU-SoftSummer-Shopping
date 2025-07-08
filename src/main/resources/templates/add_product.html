@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<!--[if IE 8]>
+<html lang="en" class="ie8 no-js"> <![endif]-->
+<!--[if IE 9]>
+<html lang="en" class="ie9 no-js"> <![endif]-->
+<!--[if !IE]><!-->
+<html lang="zxx" xmlns:th="http://www.thymeleaf.org">
+<!--<![endif]-->
+<!-- Begin Head -->
+
+<head>
+    <title>淘宝</title>
+    <link rel="icon" th:href="@{/static/favicon.ico}" type="image/x-icon"/>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta name="description" content="">
+    <meta name="keywords" content="">
+    <meta name="author" content="">
+    <meta name="MobileOptimized" content="320">
+    <!--Start Style -->
+    <link rel="stylesheet" th:href="@{/static/css/fonts.css}"/>
+    <link rel="stylesheet" type="text/css" th:href="@{/static/css/fonts.css}">
+    <link rel="stylesheet" type="text/css" th:href="@{/static/css/bootstrap.min.css}">
+    <link rel="stylesheet" type="text/css" th:href="@{/static/css/font-awesome.min.css}">
+    <link rel="stylesheet" type="text/css" th:href="@{/static/css/icofont.min.css}">
+    <link rel="stylesheet" th:href="@{/static/css/swiper.min.css}">
+    <!--Page Specific -->
+    <link rel="stylesheet" type="text/css" th:href="@{/static/css/nice-select.css}">
+    <!--Custom Style -->
+    <link rel="stylesheet" type="text/css" th:href="@{/static/css/style.css}">
+    <link rel="stylesheet" id="theme-change" type="text/css" href="">
+</head>
+
+
+<body>
+<div class="loader">
+    <div class="spinner">
+        <img th:src="@{/static/picture/loader.gif}" alt="">
+    </div>
+</div>
+<!-- Main Body -->
+<div class="page-wrapper">
+    <!-- Header Start -->
+    <div th:replace="~{header.html::title}"></div>
+    <!-- Sidebar Start -->
+    <div th:replace="~{header.html::sidebar}"></div>
+    <!-- Container Start -->
+    <div class="page-wrapper">
+        <div class="main-content">
+            <!-- Page Title Start -->
+            <div class="container-fluid mt-4">
+                <div class="row justify-content-center">
+                    <div class="col-xl-8 col-lg-10">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-header bg-light">
+                                <h4 class="mb-0">商品入库</h4>
+                            </div>
+                            <div class="card-body">
+                                <form th:action="@{/admin/products/add}" method="post" enctype="multipart/form-data">
+                                    <div class="row">
+                                        <!-- 左列 -->
+                                        <div class="col-md-6">
+                                            <!-- SKU -->
+                                            <div class="mb-3">
+                                                <label for="sku" class="form-label">SKU 编号</label>
+                                                <input type="text" class="form-control" id="sku" name="sku" required>
+                                            </div>
+
+                                            <!-- 商品名称 -->
+                                            <div class="mb-3">
+                                                <label for="name" class="form-label">商品名称</label>
+                                                <input type="text" class="form-control" id="name" name="name" required>
+                                            </div>
+
+                                            <!-- 商品描述 -->
+                                            <div class="mb-3">
+                                                <label for="description" class="form-label">简要描述</label>
+                                                <textarea class="form-control" id="description" name="description"
+                                                          rows="3"></textarea>
+                                            </div>
+
+                                            <!-- 上传图片 -->
+                                            <div class="mb-3">
+                                                <label class="form-label">上传图片</label>
+
+                                                <!-- 自定义上传按钮 -->
+                                                <div class="input-group">
+                                                    <input type="file" id="image" name="image" accept="image/*"
+                                                           class="form-control visually-hidden"
+                                                           onchange="updateFileName()" required>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- 右列 -->
+                                        <div class="col-md-6">
+                                            <!-- 商品详细介绍 -->
+                                            <div class="mb-3">
+                                                <label for="detail" class="form-label">商品详细介绍</label>
+                                                <textarea class="form-control" id="detail" name="detail" rows="6"
+                                                          required></textarea>
+                                            </div>
+
+                                            <!-- 价格 -->
+                                            <div class="mb-3">
+                                                <label for="price" class="form-label">价格（元）</label>
+                                                <input type="number" class="form-control" id="price" name="price"
+                                                       step="0.01" required>
+                                            </div>
+
+                                            <!-- 库存 -->
+                                            <div class="mb-3">
+                                                <label for="stock_quantity" class="form-label">库存数量</label>
+                                                <input type="number" class="form-control" id="stock_quantity"
+                                                       name="stock_quantity" required>
+                                            </div>
+
+                                            <!-- 分类 -->
+                                            <div class="mb-3">
+                                                <label for="categoryId" class="form-label">商品分类</label>
+                                                <select class="form-select" id="categoryId" name="categoryId" required>
+                                                    <option value="">请选择分类</option>
+                                                    <option value="3">家电</option>
+                                                    <option value="5">熟食</option>
+                                                    <option value="6">台灯</option>
+                                                    <option value="7">椅子</option>
+                                                    <option value="8">游戏</option>
+                                                    <option value="9">生活用品</option>
+                                                    <option value="13">母婴用品</option>
+                                                    <option value="14">宠物用品</option>
+                                                    <option value="15">运动户外</option>
+                                                    <option value="16">办公文具</option>
+                                                    <option value="18">数码配件</option>
+                                                    <option value="19">家居装饰</option>
+                                                    <option value="20">厨房用具</option>
+                                                    <option value="21">汽车用品</option>
+                                                    <option value="25">服务类商品</option>
+                                                    <option value="26">礼品/节庆用品</option>
+                                                    <option value="28">艺术品/收藏品</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="text-center mt-3">
+                                        <button type="submit" class="btn btn-primary px-5">
+                                            <i class="icofont-upload-alt"></i> 提交入库
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+</div>
+
+<!-- Slide Setting Box -->
+<!-- Color Setting -->
+<!-- Color Setting -->
+<!-- Script Start -->
+<script th:src="@{/static/js/jquery.min.js}"></script>
+<script th:src="@{/static/js/popper.min.js}"></script>
+<script th:src="@{/static/js/bootstrap.min.js}"></script>
+<script th:src="@{/static/js/swiper.min.js}"></script>
+<!-- Page Specific -->
+<script th:src="@{/static/js/nice-select.min.js}"></script>
+<!-- Custom Script -->
+<script th:src="@{/static/js/custom.js}"></script>
+<script th:src="@{/static/js/main.js}"></script>
+<script>
+    function updateFileName() {
+        const input = document.getElementById('image');
+        const display = document.getElementById('filenameDisplay');
+        if (input.files.length > 0) {
+            display.value = input.files[0].name;
+        }
+    }
+</script>
+
+<script src="https://unpkg.com/axios@1.1.2/dist/axios.min.js"></script>
+</body>
+
+</html>

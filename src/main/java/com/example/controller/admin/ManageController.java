@@ -19,13 +19,6 @@ public class ManageController {
     private OrderService orderService;
 
 
-    @RequestMapping("/products")
-    public String manageProducts(Model model) {
-
-
-        return "redirect:dashboard";  // 重定向到 dashboard 页面
-    }
-
     @RequestMapping("/orders")
     public String manageOrders(Model model) {
         model.addAttribute("orders", orderService.findAllOrders());

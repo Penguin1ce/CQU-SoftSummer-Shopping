@@ -2,6 +2,7 @@ package com.example.service.impl;
 
 import com.example.entity.PageDTO;
 import com.example.entity.Product;
+import com.example.entity.ProductDetail;
 import com.example.mapper.ProductMapper;
 import com.example.service.ProductService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -49,6 +50,17 @@ public class ProductServiceImpl implements ProductService {
     @Override
     public int getProductCount() {
         return productMapper.getProductCount();
+    }
+
+    @Override
+    public void addProduct(Product product) {
+        productMapper.insert(product);
+    }
+
+    @Override
+    public void addProductDetail(ProductDetail detail) {
+        productMapper.insertTOproduct_detail(detail);
+
     }
 
 }

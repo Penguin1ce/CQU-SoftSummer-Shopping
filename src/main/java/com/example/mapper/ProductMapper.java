@@ -1,14 +1,27 @@
 package com.example.mapper;
 
 import com.example.entity.Product;
-import org.apache.ibatis.annotations.Mapper;
-import org.apache.ibatis.annotations.Param;
-import org.apache.ibatis.annotations.Select;
+import com.example.entity.ProductDetail;
+import org.apache.ibatis.annotations.*;
 
 import java.util.List;
 
 @Mapper
 public interface ProductMapper {
+
+    @Insert("""
+                INSERT INTO product (sku, name, description, price, stock_quantity, image_url, category_id)
+                VALUES (#{sku}, #{name}, #{description}, #{price}, #{stock_quantity}, #{image_url}, #{categoryId})
+            """)
+    @Options(useGeneratedKeys = true, keyProperty = "id")
+    void insert(Product product);
+
+    @Insert("""
+                INSERT INTO product_detail (product_id, detail)
+                VALUES (#{productId}, #{detail})
+            """)
+    void insertTOproduct_detail(ProductDetail detail);
+
 
     @Select("select * from product where id = #{productId}")
     Product getProductById(int productId);

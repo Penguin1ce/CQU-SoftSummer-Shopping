@@ -69,6 +69,11 @@ public class WebConfiguration implements WebMvcConfigurer {
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
         registry.addResourceHandler("/static/**").addResourceLocations("classpath:/static/");//如果在resources添加classpath:
         //配置静态资源的访问路径
+        registry.addResourceHandler("/picture/**")
+                .addResourceLocations("file:/Users/firefly/Developer/code/java/BookManage/shopping/src/main/resources/static/picture/");
+        registry.addResourceHandler("/static/picture/**")
+                .addResourceLocations("file:/Users/firefly/Developer/code/java/BookManage/shopping/src/main/resources/static/picture/");
+
     }
 
 
