@@ -1,6 +1,8 @@
 package com.example.config;
 
 
+import com.example.handler.CustomAuthenticationSuccessHandler;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -23,6 +25,9 @@ public class SecurityConfiguration {
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
+
+    @Autowired
+    private CustomAuthenticationSuccessHandler successHandler;
 
     @Bean
     public PersistentTokenRepository tokenRepository(DataSource dataSource) {
@@ -55,7 +60,7 @@ public class SecurityConfiguration {
                 .formLogin(form -> form
                         .loginPage("/login")  // 自定义登录页
                         .loginProcessingUrl("/doLogin")
-                        .defaultSuccessUrl("/product", true)
+                        .successHandler(successHandler) // 自定义登录成功处理器
                         .permitAll()
                 )
                 .logout(logout -> logout

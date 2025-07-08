@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <body>
 
 <header class="header-wrapper main-header" th:fragment="title">
@@ -19,34 +20,30 @@
                 <div class="user-info-wrapper header-links">
                     <a href="javascript:void(0);" class="user-info">
                         <img th:src="@{/static/picture/bb.png}" alt="" class="user-img">
-                        <!--                        <div class="blink-animation">-->
-                        <!--                            <span class="blink-circle"></span>-->
-                        <!--                            <span class="main-circle"></span>-->
-                        <!--                        </div>-->
+                        <div class="blink-animation">
+                            <span class="blink-circle"></span>
+                            <span class="main-circle"></span>
+                        </div>
                     </a>
-                    <!--                    <div class="user-info-box">-->
-                    <!--                        <div class="drop-down-header">-->
-                    <!--                            <h4>John Brown</h4>-->
-                    <!--                            <p>UI | UX Designer</p>-->
-                    <!--                        </div>-->
-                    <!--                        <ul>-->
-                    <!--                            <li>-->
-                    <!--                                <a href="profile.html">-->
-                    <!--                                    <i class="far fa-edit"></i> Edit Profile-->
-                    <!--                                </a>-->
-                    <!--                            </li>-->
-                    <!--                            <li>-->
-                    <!--                                <a href="setting.html">-->
-                    <!--                                    <i class="fas fa-cog"></i> Settings-->
-                    <!--                                </a>-->
-                    <!--                            </li>-->
-                    <!--                            <li>-->
-                    <!--                                <a href="login.html">-->
-                    <!--                                    <i class="fas fa-sign-out-alt"></i> logout-->
-                    <!--                                </a>-->
-                    <!--                            </li>-->
-                    <!--                        </ul>-->
-                    <!--                    </div>-->
+                    <div class="user-info-box">
+                        <div class="drop-down-header">
+                            <h4>欢迎使用淘宝</h4>
+                            <p sec:authentication="name"></p>
+                            <p sec:authentication="authorities"></p>
+                        </div>
+                        <ul>
+                            <li>
+                                <a href="/checkout">
+                                    <i class="fas fa-cog"></i> 订单结算
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/logout">
+                                    <i class="fas fa-sign-out-alt"></i> 登出账户
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </div>

@@ -23,7 +23,7 @@
     <link rel="stylesheet" type="text/css" href="../static/css/icofont.min.css">
     <link rel="stylesheet" type="text/css" href="../static/css/style.css">
     <link rel="stylesheet" id="theme-change" type="text/css" href="">
-    <link rel="icon" th:href="@{/favicon.ico}" type="image/x-icon"/>
+    <link rel="icon" th:href="@{/static/favicon.ico}" type="image/x-icon"/>
 </head>
 
 
@@ -89,14 +89,16 @@
                                 <div class="col-xl-6 col-lg-6">
                                     <div class="form-group">
                                         <label class="col-form-label">手机号</label>
-                                        <input class="form-control" type="text" th:value="${orderShipping.receiverPhone}"
+                                        <input class="form-control" type="text"
+                                               th:value="${orderShipping.receiverPhone}"
                                                readonly>
                                     </div>
                                 </div>
                                 <div class="col-xl-6 col-lg-6">
                                     <div class="form-group">
                                         <label class="col-form-label">电子邮箱</label>
-                                        <input class="form-control" type="text" th:value="${orderShipping.receiverEmail}"
+                                        <input class="form-control" type="text"
+                                               th:value="${orderShipping.receiverEmail}"
                                                readonly>
                                     </div>
                                 </div>

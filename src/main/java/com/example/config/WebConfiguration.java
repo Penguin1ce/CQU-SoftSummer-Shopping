@@ -55,6 +55,8 @@ public class WebConfiguration implements WebMvcConfigurer {
     public SpringTemplateEngine springTemplateEngine(ITemplateResolver resolver) {
         SpringTemplateEngine engine = new SpringTemplateEngine();
         engine.setTemplateResolver(resolver);   //模板解析器，默认即可
+        engine.addDialect(new org.thymeleaf.extras.springsecurity6.dialect.SpringSecurityDialect());
+
         return engine;
     }
 
