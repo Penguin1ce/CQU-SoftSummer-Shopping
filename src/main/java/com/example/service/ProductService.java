@@ -1,6 +1,7 @@
 package com.example.service;
 
 
+import com.example.entity.CategoryCount;
 import com.example.entity.PageDTO;
 import com.example.entity.Product;
 import com.example.entity.ProductDetail;
@@ -26,4 +27,7 @@ public interface ProductService {
     void addProduct(Product product);           // 插入商品基本信息
 
     void addProductDetail(ProductDetail detail); // 插入商品详情
+
+    List<CategoryCount> getProductCountByCategory();// 查询每个分类的商品数量
+
 }

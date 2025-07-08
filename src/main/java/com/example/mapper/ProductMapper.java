@@ -1,5 +1,6 @@
 package com.example.mapper;
 
+import com.example.entity.CategoryCount;
 import com.example.entity.Product;
 import com.example.entity.ProductDetail;
 import org.apache.ibatis.annotations.*;
@@ -95,4 +96,12 @@ public interface ProductMapper {
     @Select("SELECT COUNT(*) FROM product")
     int getProductCount(); // 查询商品总数
 
+    @Select("""
+                SELECT c.name AS categoryName, COUNT(p.id) AS productCount
+                FROM category c
+                LEFT JOIN product p ON c.id = p.category_id
+                GROUP BY c.id, c.name
+                ORDER BY c.id
+            """)
+    List<CategoryCount> getProductCountByCategory();
 }

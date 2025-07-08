@@ -235,53 +235,156 @@
                 <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12">
                     <!-- 左边图表：营收 -->
                     <div class="card chart-card">
+                        <div class="card-header py-2">
+                            <h6 class="mb-0">每日营收</h6>
+                        </div>
                         <canvas id="revenueChart" width="100%" height="100"></canvas>
                     </div>
                 </div>
                 <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12">
                     <!-- 右边图表：订单 -->
                     <div class="card chart-card">
+                        <div class="card-header py-2">
+                            <h6 class="mb-0">每日订单</h6>
+                        </div>
                         <canvas id="orderChart" width="100%" height="100"></canvas>
                     </div>
                 </div>
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12">
+                    <div class="card chart-card">
+                        <div class="card-header py-2">
+                            <h6 class="mb-0">商品分布图</h6>
+                        </div>
+                        <canvas id="categoryChart" width="400" height="400"></canvas>
+                    </div>
+                </div>
+                <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12">
+                    <div class="card chart-card">
+
+                        <div class="card-header"><strong>30 天热销 TOP10</strong></div>
+                        <ul class="list-group list-group-flush"
+                            th:if="${topSoldProducts}">
+                            <li class="list-group-item d-flex justify-content-between"
+                                th:each="prod,stat : ${topSoldProducts}">
+                                <!-- 序号 + 名称 -->
+                                <span>
+        <strong th:text="${stat.index + 1}">1</strong>.
+        <span th:text="${prod.name}">商品名</span>
+      </span>
+                                <!-- 销量 -->
+                                <span th:text="${prod.soldQty} + ' 件'">0 件</span>
+                            </li>
+                        </ul>
+                        <div th:if="${#lists.isEmpty(topSoldProducts)}" class="card-body text-center text-muted small">
+                            暂无数据
+                        </div>
+                    </div>
+                </div>
                 <script th:inline="javascript">
-                    const labels = /*[[${labels}]]*/ [];
+                    /*<![CDATA[*/
+                    const revenueLabels = /*[[${labels}]]*/ [];
                     const revenueValues = /*[[${values}]]*/ [];
                     const orderValues = /*[[${orderValues}]]*/ [];
 
-                    new Chart(document.getElementById('revenueChart'), {
+                    const categoryLabels = /*[[${categoryNames}]]*/ [];
+                    const categoryData = /*[[${productCounts}]]*/ [];
+
+                    /*---------- ① 渐变面积折线（收入） ----------------*/
+                    const revCtx = document.getElementById('revenueChart').getContext('2d');
+                    const revGrad = revCtx.createLinearGradient(0, 0, 0, revCtx.canvas.height);
+                    revGrad.addColorStop(0, 'rgba(54,162,235,0.50)');
+                    revGrad.addColorStop(1, 'rgba(54,162,235,0.05)');
+
+                    new Chart(revCtx, {
                         type: 'line',
                         data: {
-                            labels: labels,
+                            labels: revenueLabels,
                             datasets: [{
                                 label: '每日收入（元）',
                                 data: revenueValues,
+                                borderColor: '#36A2EB',
+                                backgroundColor: revGrad,
                                 borderWidth: 2,
-                                borderColor: 'blue',
-                                backgroundColor: 'lightblue',
-                                fill: false,
-                                tension: 0.3
+                                fill: true,
+                                tension: 0.35,
+                                pointRadius: 0        // 去掉拐点小圆点，视觉更干净
                             }]
+                        },
+                        options: {
+                            scales: {x: {grid: {display: false}}, y: {grid: {color: '#eee'}}},
+                            plugins: {legend: {display: false}}
                         }
                     });
 
-                    new Chart(document.getElementById('orderChart'), {
-                        type: 'line',
+                    /*---------- ② 圆角渐变柱形（订单数） -------------*/
+                    const ordCtx = document.getElementById('orderChart').getContext('2d');
+                    const ordGrad = ordCtx.createLinearGradient(0, 0, ordCtx.canvas.width, 0);
+                    ordGrad.addColorStop(0, '#4CAF50');
+                    ordGrad.addColorStop(1, '#8BC34A');
+
+                    new Chart(ordCtx, {
+                        type: 'bar',
                         data: {
-                            labels: labels,
+                            labels: revenueLabels,
                             datasets: [{
                                 label: '每日订单数',
                                 data: orderValues,
-                                borderWidth: 2,
-                                borderColor: 'green',
-                                backgroundColor: 'lightgreen',
-                                fill: false,
-                                tension: 0.3
+                                backgroundColor: ordGrad,
+                                borderRadius: 6,      // 圆角
+                                barThickness: 14
                             }]
+                        },
+                        options: {
+                            scales: {x: {grid: {display: false}}, y: {grid: {display: false}}},
+                            plugins: {legend: {display: false}, tooltip: {callbacks: {label: v => ` ${v.raw} 单`}}}
                         }
                     });
-                </script>
 
+                    /*---------- ③ 中心数字 Doughnut（分类占比） -------*/
+                    const catCtx = document.getElementById('categoryChart').getContext('2d');
+
+                    // 随机柔和色：如果你想固定配色就改成固定数组
+                    const pastel = i => `hsl(${i * 37 % 360} 60% 70%)`;
+                    const catColors = categoryLabels.map((_, i) => pastel(i));
+
+                    // 小插件：在圆心显示总数
+                    const totalPlugin = {
+                        id: 'totalCenter',
+                        afterDraw(chart, _, opts) {
+                            const {ctx, width, height} = chart;
+                            const total = chart.data.datasets[0].data.reduce((a, b) => a + b, 0);
+                            ctx.save();
+                            ctx.font = '600 1.4rem sans-serif';
+                            ctx.fillStyle = opts.color || '#444';
+                            ctx.textAlign = 'center';
+                            ctx.textBaseline = 'middle';
+                            ctx.fillText(total + ' 件', width / 2, height / 2);
+                            ctx.restore();
+                        }
+                    };
+
+                    new Chart(catCtx, {
+                        type: 'doughnut',
+                        data: {
+                            labels: categoryLabels,
+                            datasets: [{
+                                data: categoryData,
+                                backgroundColor: catColors,
+                                borderWidth: 2,
+                                hoverOffset: 6
+                            }]
+                        },
+                        options: {
+                            cutout: '60%',           // Doughnut 内径
+                            plugins: {
+                                legend: {position: 'right'},
+                                tooltip: {callbacks: {label: c => ` ${c.label}：${c.parsed} 件`}}
+                            }
+                        },
+                        plugins: [totalPlugin]
+                    });
+                    /*]]>*/
+                </script>
 
             </div>
         </div>

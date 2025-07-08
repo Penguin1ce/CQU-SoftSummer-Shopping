@@ -1,5 +1,6 @@
 package com.example.service.impl;
 
+import com.example.entity.CategoryCount;
 import com.example.entity.PageDTO;
 import com.example.entity.Product;
 import com.example.entity.ProductDetail;
@@ -61,6 +62,11 @@ public class ProductServiceImpl implements ProductService {
     public void addProductDetail(ProductDetail detail) {
         productMapper.insertTOproduct_detail(detail);
 
+    }
+
+    @Override
+    public List<CategoryCount> getProductCountByCategory() {
+        return productMapper.getProductCountByCategory();
     }
 
 }
