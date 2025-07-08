@@ -1,10 +1,10 @@
 package com.example.controller;
 
-import com.alibaba.fastjson2.JSONObject;
 import com.example.entity.Account;
 import com.example.service.RegisterService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.ModelAndView;
@@ -16,12 +16,10 @@ import java.util.Map;
 @Controller
 public class RegisterController {
 
-    RegisterService registerService;
-
     @Autowired
-    public RegisterController(RegisterService registerService) {
-        this.registerService = registerService;
-    }
+    private RegisterService registerService;
+    @Autowired
+    private PasswordEncoder passwordEncoder;
 
     @GetMapping("/register")
     public ModelAndView register() {
@@ -35,7 +33,9 @@ public class RegisterController {
 
         log.info("收到注册请求: {}", account);
         Map<String, Object> response = new HashMap<>();
-        boolean success = registerService.register(account.getName(), account.getEmail(), account.getPassword());
+        String encodedPassword = passwordEncoder.encode(account.getPassword());
+        String role = "ROLE_USER"; // 默认角色为用户
+        boolean success = registerService.register(account.getName(), account.getEmail(), encodedPassword, role);
 
         if (success) {
             response.put("success", true);

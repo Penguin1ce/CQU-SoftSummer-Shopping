@@ -13,15 +13,6 @@ public class HomeController {
         return "home";
     }
 
-//    @RequestMapping("/wanted")
-//    public String wanted() {
-//        return "wishlist";
-//    }
-
-//    @RequestMapping("/orders")
-//    public String orders() {
-//        return "orders";
-//    }
 
     @RequestMapping("/profile")
     public String profile() {

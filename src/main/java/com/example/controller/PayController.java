@@ -6,15 +6,14 @@ import com.example.entity.Account;
 import com.example.entity.AliPayDTO;
 import com.example.entity.Order;
 import com.example.entity.OrderShipping;
-import com.example.service.AliPayService;
-import com.example.service.CartService;
-import com.example.service.OrderService;
-import com.example.service.OrderShippingService;
+import com.example.service.*;
 import com.mysql.cj.Session;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -41,6 +40,9 @@ public class PayController {
     @Autowired
     private OrderShippingService orderShippingService;
 
+    @Autowired
+    private UserService userService;
+
     @Value("${alipay.publicKey}")
     private String alipayPublicKey;
 
@@ -60,7 +62,7 @@ public class PayController {
             @RequestParam String outTradeNo,
             @RequestParam String subject,
             @RequestParam String totalAmount,
-            @RequestParam(required = false) String description, HttpSession session
+            @RequestParam(required = false) String description, @AuthenticationPrincipal UserDetails userDetails
     ) throws AlipayApiException {
 
         // 构造订单对象
@@ -69,7 +71,7 @@ public class PayController {
         order.setSubject(subject);
         order.setTotal_amount(totalAmount);
         order.setDescription(description);
-        Account account = (Account) session.getAttribute("Account");
+        Account account = userService.findByEmail(userDetails.getUsername());
         Order base_order = new Order();
         OrderShipping orderShipping = orderShippingService.findByAid((long) account.getAid());
         base_order.setAid(account.getAid());  // 设置用户ID

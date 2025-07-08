@@ -10,10 +10,17 @@ import org.springframework.stereotype.Service;
 public class LoginServiceImpl implements LoginService {
 
     @Autowired
-     LoginMapper loginMapper;
+    LoginMapper loginMapper;
 
     @Override
     public Account login(String email, String password) {
         return loginMapper.login(email, password);
     }
+
+    @Override
+    public Account findByEmail(String email) {
+        return loginMapper.findByEmail(email);
+    }
+
+
 }

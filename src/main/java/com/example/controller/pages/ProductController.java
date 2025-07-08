@@ -1,14 +1,17 @@
 package com.example.controller.pages;
 
+
 import com.example.entity.Account;
 import com.example.entity.CategoryV0;
 import com.example.entity.PageDTO;
 import com.example.entity.Product;
 import com.example.service.CategoryService;
 import com.example.service.ProductService;
-import jakarta.servlet.http.HttpSession;
+import com.example.service.UserService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -23,22 +26,12 @@ public class ProductController {
     ProductService productService;
     @Autowired
     CategoryService categoryService;
+    @Autowired
+    UserService userService;
 
     @Autowired
     public ProductController(ProductService productService) {
         this.productService = productService;
-    }
-
-    @RequestMapping("/productt")
-    public String product(@RequestParam(required = false) Long productId, Model model, HttpSession session) {
-        if (productId == null) {
-            List<Product> productList = productService.getProductList();
-            model.addAttribute("products", productList);
-            Account tep = (Account) session.getAttribute("Account");
-            model.addAttribute("account", tep);
-            return "test-all";
-        }
-        return "test-all";
     }
 
     /* ---------- 列表页（分页 + 搜索 + 分类） ---------- */
@@ -48,8 +41,8 @@ public class ProductController {
             @RequestParam(defaultValue = "12") int size,           // ★
             @RequestParam(required = false) String keyword,        // ★
             @RequestParam(required = false) Integer categoryId,    // ★
-            Model model, HttpSession session) {
-
+            Model model, @AuthenticationPrincipal UserDetails userDetails) {
+        Account acct = userService.findByEmail(userDetails.getUsername());
         PageDTO<Product> pageDTO =
                 productService.queryPage(page, size, keyword, categoryId); // ★
         List<CategoryV0> categories = categoryService.list();
@@ -57,17 +50,16 @@ public class ProductController {
         model.addAttribute("keyword", keyword);                   // ★
         model.addAttribute("categoryId", categoryId);             // ★
         model.addAttribute("categories", categories);
-        model.addAttribute("account", (Account) session.getAttribute("Account"));
+        model.addAttribute("account", acct);
         model.addAttribute("categories", categories);
         return "test-all";
     }
 
     @RequestMapping("/product/{id}")
-    public String product(@PathVariable int id, Model model, HttpSession session) {
+    public String product(@PathVariable int id, Model model, @AuthenticationPrincipal UserDetails userDetails) {
         Product product = productService.getProductUrlByID(id);
         String detail = productService.getDetailById(id);
-        System.out.println(product);
-        Account tep = (Account) session.getAttribute("Account");
+        Account tep = (Account) userService.findByEmail(userDetails.getUsername());
         model.addAttribute("product", product);
         model.addAttribute("detail", detail);
         model.addAttribute("account", tep);

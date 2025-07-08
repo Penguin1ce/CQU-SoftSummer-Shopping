@@ -4,9 +4,13 @@ import com.alibaba.fastjson2.JSONObject;
 import com.example.entity.Account;
 import com.example.entity.CartItem;
 import com.example.service.CartService;
+import com.example.service.LoginService;
+import com.example.service.UserService;
 import jakarta.servlet.http.HttpSession;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Controller;
 import org.springframework.stereotype.Service;
 import org.springframework.ui.Model;
@@ -23,16 +27,16 @@ public class CartController {
     CartService cartService;
 
     @Autowired
+    UserService userService;
+
+    @Autowired
     public CartController(CartService cartService) {
         this.cartService = cartService;
     }
 
     @GetMapping("/cart")
-    public String cart(HttpSession session, Model model) {
-        Account account = (Account) session.getAttribute("Account");
-        if (account == null) {
-            return "redirect:/login"; // 如果未登录，重定向到登录页
-        }
+    public String cart(Model model, @AuthenticationPrincipal UserDetails userDetails) {
+        Account account = userService.findByEmail(userDetails.getUsername());
 
         List<CartItem> cartItems = cartService.getCartItems(account.getAid());
         // 计算总价
@@ -68,7 +72,7 @@ public class CartController {
 
     @PostMapping("/cart/update")
     @ResponseBody
-    public Map<String, Object> updateCartItem(@RequestBody Map<String, Object> payload, HttpSession session) {
+    public Map<String, Object> updateCartItem(@RequestBody Map<String, Object> payload) {
         JSONObject response = new JSONObject();
 
         try {
@@ -95,7 +99,7 @@ public class CartController {
 
     @PostMapping("/cart/remove")
     @ResponseBody
-    public Map<String, Object> removeFromCart(@RequestBody Map<String, Object> payload, HttpSession session) {
+    public Map<String, Object> removeFromCart(@RequestBody Map<String, Object> payload) {
         JSONObject response = new JSONObject();
 
         try {

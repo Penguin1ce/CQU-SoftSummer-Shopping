@@ -18,12 +18,12 @@
     <meta name="author" content="">
     <meta name="MobileOptimized" content="320">
     <!--Start Style -->
-    <link rel="stylesheet" type="text/css" href="static/css/fonts.css">
-    <link rel="stylesheet" type="text/css" href="static/css/bootstrap.min.css">
-    <link rel="stylesheet" type="text/css" href="static/css/auth.css">
-    <link rel="stylesheet" th:href="@{/static/css/fonts.css}">
-    <link rel="stylesheet" th:href="@{/static/css/bootstrap.min.css}">
-    <link rel="stylesheet" th:href="@{/static/css/auth.css}">
+    <link rel="stylesheet" type="text/css" href="../static/css/fonts.css">
+    <link rel="stylesheet" type="text/css" href="../static/css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="../static/css/auth.css">
+    <link rel="stylesheet" th:href="@{../static/css/fonts.css}">
+    <link rel="stylesheet" th:href="@{../static/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{../static/css/auth.css}">
 </head>
 
 <body>
@@ -32,20 +32,21 @@
         <div class="row align-items-center">
             <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12">
                 <div class="ad-auth-img">
-                    <img src="static/picture/获得优惠券.png" alt="">
+                    <img th:src="@{../static/picture/获得优惠券.png}" alt="">
                 </div>
             </div>
             <div class="col-xl-6 col-lg-6 col-md-12 col-sm-12 col-12">
                 <div class="ad-auth-content">
-                    <form>
-                        <a class="ad-auth-logo">
-                            <img src="static/picture/logo3.png" alt="Logo" style="width: 160px;height:auto">
-                        </a>
-                        <h2><span class="primary">淘!&nbsp;&nbsp;</span>我喜欢!</h2>
-                        <p>请输入电子邮箱和密码登录天下淘商城</p>
+                    <a class="ad-auth-logo">
+                        <img th:src="@{../static/picture/logo3.png}" alt="Logo" style="width: 160px;height:auto">
+                    </a>
+                    <h2><span class="primary">淘!&nbsp;&nbsp;</span>我喜欢!</h2>
+                    <p>请输入电子邮箱和密码登录天下淘商城</p>
+                    <!--                        <input type="text" th:name="${_csrf.getParameterName()}" th:value="${_csrf.token}" hidden>-->
+                    <form method="post" action="/doLogin">
                         <div class="ad-auth-form">
                             <div class="ad-auth-feilds mb-30">
-                                <input type="text" placeholder="Email Address" class="ad-input">
+                                <input name="username" type="text" placeholder="Email Address" class="ad-input">
                                 <div class="ad-auth-icon">
                                     <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 483.3 483.3">
                                         <path d="M424.3,57.75H59.1c-32.6,0-59.1,26.5-59.1,59.1v249.6c0,32.6,26.5,59.1,59.1,59.1h365.1c32.6,0,59.1-26.5,59.1-59.1    v-249.5C483.4,84.35,456.9,57.75,424.3,57.75z M456.4,366.45c0,17.7-14.4,32.1-32.1,32.1H59.1c-17.7,0-32.1-14.4-32.1-32.1v-249.5    c0-17.7,14.4-32.1,32.1-32.1h365.1c17.7,0,32.1,14.4,32.1,32.1v249.5H456.4z"
@@ -58,7 +59,7 @@
                                 </div>
                             </div>
                             <div class="ad-auth-feilds">
-                                <input type="password" placeholder="Password" class="ad-input">
+                                <input name="password" type="password" placeholder="Password" class="ad-input">
                                 <div class="ad-auth-icon">
                                     <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 482.8 482.8">
                                         <path d="M395.95,210.4h-7.1v-62.9c0-81.3-66.1-147.5-147.5-147.5c-81.3,0-147.5,66.1-147.5,147.5c0,7.5,6,13.5,13.5,13.5    s13.5-6,13.5-13.5c0-66.4,54-120.5,120.5-120.5c66.4,0,120.5,54,120.5,120.5v62.9h-275c-14.4,0-26.1,11.7-26.1,26.1v168.1    c0,43.1,35.1,78.2,78.2,78.2h204.9c43.1,0,78.2-35.1,78.2-78.2V236.5C422.05,222.1,410.35,210.4,395.95,210.4z M395.05,404.6    c0,28.2-22.9,51.2-51.2,51.2h-204.8c-28.2,0-51.2-22.9-51.2-51.2V237.4h307.2L395.05,404.6L395.05,404.6z"
@@ -78,12 +79,12 @@
                                     <span>记住我</span>
                                 </label>
                             </div>
-                            <a class="forgot-pws-btn" href="forgot-pws.html">忘记密码?</a>
+                            <a class="forgot-pws-btn" href="../forgot-pws.html">忘记密码?</a>
                         </div>
                         <div class="ad-auth-btn">
-                            <a href="javascript:void(0);" class="ad-btn ad-login-member" onclick="login()">登录</a>
+                            <button type="submit" class="ad-btn ad-login-member">登录</button>
                         </div>
-                        <p class="ad-register-text">注册账号? <a href="/shopping/register">点击</a></p>
+                        <p class="ad-register-text">注册账号? <a href="/register">点击</a></p>
                     </form>
                 </div>
             </div>
@@ -93,7 +94,8 @@
         </div>
     </div>
 </div>
-<script src="static/js/main.js"></script>
 <script src="https://unpkg.com/axios@1.1.2/dist/axios.min.js"></script>
+<script src="../static/js/main.js"></script>
+
 </body>
 </html>

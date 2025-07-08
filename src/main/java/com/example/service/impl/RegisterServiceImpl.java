@@ -18,12 +18,12 @@ public class RegisterServiceImpl implements RegisterService {
     }
 
     @Override
-    public Boolean register(String name, String email, String password) {
+    public Boolean register(String name, String email, String password, String role) {
         try {
             Account account = registerMapper.getAccountByEmail(email);
             if (account == null) {
                 log.info(email + "尝试注册");
-                return registerMapper.insertIntoAccount(name, email, password);
+                return registerMapper.insertIntoAccount(name, email, password, role);
             }
             log.info(email + "注册失败");
             return false;

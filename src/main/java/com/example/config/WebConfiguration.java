@@ -21,11 +21,13 @@ import java.util.List;
 @PropertySource("classpath:application.properties")
 @EnableWebMvc   //快速配置SpringMvc注解，如果不添加此注解会导致后续无法通过实现WebMvcConfigurer接口进行自定义配置
 @ComponentScans({
+        @ComponentScan("com.example"),
         @ComponentScan("com.example.controller"),
         @ComponentScan("com.example.entity"),
         @ComponentScan("com.example.service"),
         @ComponentScan("com.example.config"),
-        @ComponentScan("com.example.util")
+        @ComponentScan("com.example.util"),
+        @ComponentScan("com.example.controller.pages")
 })
 @MapperScan("com.example.mapper")
 public class WebConfiguration implements WebMvcConfigurer {
@@ -44,7 +46,7 @@ public class WebConfiguration implements WebMvcConfigurer {
     public SpringResourceTemplateResolver templateResolver() {
         SpringResourceTemplateResolver resolver = new SpringResourceTemplateResolver();
         resolver.setSuffix(".html");   //需要解析的后缀名称
-        resolver.setPrefix("classpath:/");   //需要解析的HTML页面文件存放的位置，默认是webapp目录下，如果是类路径下需要添加classpath:前缀
+        resolver.setPrefix("classpath:/templates/");   //需要解析的HTML页面文件存放的位置，默认是webapp目录下，如果是类路径下需要添加classpath:前缀
         return resolver;
     }
 
@@ -63,7 +65,7 @@ public class WebConfiguration implements WebMvcConfigurer {
 
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
-        registry.addResourceHandler("/static/**").addResourceLocations("/static/");//如果在resources添加classpath:
+        registry.addResourceHandler("/static/**").addResourceLocations("classpath:/static/");//如果在resources添加classpath:
         //配置静态资源的访问路径
     }
 
@@ -86,6 +88,7 @@ public class WebConfiguration implements WebMvcConfigurer {
         return bean;
     }
 
+
     // 跨域拦截器 Bean
     @Bean
     public CorsInterceptor corsInterceptor() {
@@ -99,13 +102,5 @@ public class WebConfiguration implements WebMvcConfigurer {
                 .addPathPatterns("/**")
                 .order(0);
 
-        registry.addInterceptor(new LoginInterceptor())
-                .addPathPatterns("/**")
-                .excludePathPatterns(
-                        "/login", "/login.html", "/register", "/error",
-                        "/static/**",                          // 静态资源
-                        "/order/pay/return", "/order/pay/notify"
-                )
-                .order(1);
     }
 }

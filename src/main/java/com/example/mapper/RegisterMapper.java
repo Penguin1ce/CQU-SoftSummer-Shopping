@@ -8,10 +8,11 @@ import org.apache.ibatis.annotations.Select;
 
 @Mapper
 public interface RegisterMapper {
-    @Insert("INSERT INTO Account(name, email, password) VALUES (#{name}, #{email}, #{password})")
+    @Insert("INSERT INTO Account(name, email, password,role) VALUES (#{name}, #{email}, #{password}, #{role})")
     Boolean insertIntoAccount(@Param("name") String name,
                               @Param("email") String email,
-                              @Param("password") String password);
+                              @Param("password") String password,
+                              @Param("role") String role);
 
     @Select("select * from Account where email = #{email}")
     Account getAccountByEmail(@Param("email") String email);

@@ -17,20 +17,20 @@
     <meta name="author" content="">
     <meta name="MobileOptimized" content="320">
     <!--Start Style -->
-    <link rel="stylesheet" type="text/css" href="static/css/fonts.css">
-    <link rel="stylesheet" type="text/css" href="static/css/bootstrap.min.css">
-    <link rel="stylesheet" type="text/css" href="static/css/font-awesome.min.css">
-    <link rel="stylesheet" type="text/css" href="static/css/icofont.min.css">
-    <link rel="stylesheet" type="text/css" href="static/css/style.css">
+    <link rel="stylesheet" type="text/css" href="../static/css/fonts.css">
+    <link rel="stylesheet" type="text/css" href="../static/css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="../static/css/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="../static/css/icofont.min.css">
+    <link rel="stylesheet" type="text/css" href="../static/css/style.css">
     <link rel="stylesheet" id="theme-change" type="text/css" href="">
-    <link rel="icon" th:href="@{/static/favicon.ico}" type="image/x-icon"/>
+    <link rel="icon" th:href="@{/favicon.ico}" type="image/x-icon"/>
 </head>
 
 
 <body>
 <div class="loader">
     <div class="spinner">
-        <img src="static/picture/loader.gif" alt="">
+        <img src="../static/picture/loader.gif" alt="">
     </div>
 </div>
 <!-- Main Body -->
@@ -166,11 +166,11 @@
     </div>
 
     <!-- Script Start -->
-    <script src="static/js/jquery.min.js"></script>
-    <script src="static/js/popper.min.js"></script>
-    <script src="static/js/bootstrap.min.js"></script>
-    <script src="static/js/custom.js"></script>
-    <script src="static/js/main.js"></script>
+    <script src="../static/js/jquery.min.js"></script>
+    <script src="../static/js/popper.min.js"></script>
+    <script src="../static/js/bootstrap.min.js"></script>
+    <script src="../static/js/custom.js"></script>
+    <script src="../static/js/main.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
     <!-- 在页面某处定义好你的支付信息 -->
     <script>
@@ -182,7 +182,7 @@
                 totalAmount: payDataEl.getAttribute('data-total-price'),
                 description: '购物车订单'
             };
-            axios.post('/shopping/order/alipay', null, {params: payInfo})
+            axios.post('/order/alipay', null, {params: payInfo})
                 .then(resp => {
                     const old = document.getElementById('alipayFormContainer');
                     if (old) old.remove();
@@ -195,7 +195,7 @@
                     // 只提交新插入的表单
                     div.querySelector('form').setAttribute('target', '_blank');
                     div.querySelector('form').submit();
-                    window.location.replace('/shopping/orders');
+                    window.location.replace('/orders');
                 })
                 .catch(err => {
                     console.error(err);

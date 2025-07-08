@@ -4,10 +4,12 @@ import com.alibaba.fastjson2.JSONObject;
 import com.example.entity.Account;
 import com.example.entity.WishlistItem;
 import com.example.service.CartService;
+import com.example.service.UserService;
 import com.example.service.WishlistService;
-import jakarta.servlet.http.HttpSession;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -19,19 +21,18 @@ import java.util.Map;
 @RequestMapping("/wanted")
 @Slf4j
 public class WishlistController {
-    WishlistService wishlistService;
-    CartService cartService;
-
     @Autowired
-    public WishlistController(WishlistService wishlistService, CartService cartService) {
-        this.wishlistService = wishlistService;
-        this.cartService = cartService;
-    }
+    WishlistService wishlistService;
+    @Autowired
+    CartService cartService;
+    @Autowired
+    UserService userService;
 
 
     @GetMapping
-    public String page(Model model, HttpSession session) {
-        Account account = (Account) session.getAttribute("Account");
+    public String page(Model model, @AuthenticationPrincipal UserDetails userDetails) {
+        Account account = userService.findByEmail(userDetails.getUsername());
+
         if (account == null) return "redirect:/login";
 
         List<WishlistItem> items = wishlistService.list(account.getAid());
@@ -42,9 +43,8 @@ public class WishlistController {
     // POST /wanted/add
     @PostMapping("/add")
     @ResponseBody
-    public Map<String, Object> add(@RequestBody Map<String, Integer> payload,
-                       HttpSession session) {
-        Account account = (Account) session.getAttribute("Account");
+    public Map<String, Object> add(@RequestBody Map<String, Integer> payload, @AuthenticationPrincipal UserDetails userDetails) {
+        Account account = userService.findByEmail(userDetails.getUsername());
         JSONObject response = new JSONObject();
         if (account == null) {
             response.put("success", false);
@@ -65,9 +65,8 @@ public class WishlistController {
     // POST /wishlist/remove?pid=xxx
     @PostMapping("/remove")
     @ResponseBody
-    public boolean remove(@RequestParam("pid") int pid,
-                          HttpSession session) {
-        Account account = (Account) session.getAttribute("Account");
+    public boolean remove(@RequestParam("pid") int pid, @AuthenticationPrincipal UserDetails userDetails) {
+        Account account = userService.findByEmail(userDetails.getUsername());
         return account != null && wishlistService.remove(account.getAid(), pid);
     }
 
@@ -75,8 +74,8 @@ public class WishlistController {
     @PostMapping("/move-to-cart")
     @ResponseBody
     public Map<String, Object> moveToCart(@RequestBody Map<String, Integer> payload,
-                                          HttpSession session) {
-        Account account = (Account) session.getAttribute("Account");
+                                          @AuthenticationPrincipal UserDetails userDetails) {
+        Account account = userService.findByEmail(userDetails.getUsername());
         JSONObject response = new JSONObject();
         // 先添加到购物车，再从心愿单删除
         int pid = payload.get("productId");
