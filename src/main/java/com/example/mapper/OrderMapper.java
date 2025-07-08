@@ -169,5 +169,8 @@ public interface OrderMapper {
 
     @Update("UPDATE order_info SET tracking_number = #{trackingNumber} WHERE id = #{id}")
     int updateTrackingNumber(@Param("id") Long id, @Param("trackingNumber") String trackingNumber); // 更新物流单号
+
+    @Select("SELECT * FROM order_info WHERE out_trade_no = #{outTradeNo}")
+    Order findByOutTradeNo(String outTradeNo);
 }
 

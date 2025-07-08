@@ -2,14 +2,10 @@ package com.example.controller;
 
 import com.alipay.api.AlipayApiException;
 import com.alipay.api.internal.util.AlipaySignature;
-import com.example.entity.Account;
-import com.example.entity.AliPayDTO;
-import com.example.entity.Order;
-import com.example.entity.OrderShipping;
+import com.example.entity.*;
 import com.example.service.*;
-import com.mysql.cj.Session;
 import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpSession;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -18,8 +14,8 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
-import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
+import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
@@ -29,6 +25,7 @@ import java.util.stream.Collectors;
 @CrossOrigin
 @Controller
 @RequestMapping("/order")
+@Slf4j
 public class PayController {
 
     @Autowired
@@ -42,6 +39,9 @@ public class PayController {
 
     @Autowired
     private UserService userService;
+
+    @Autowired
+    private RecordService recordService;
 
     @Value("${alipay.publicKey}")
     private String alipayPublicKey;
@@ -84,7 +84,10 @@ public class PayController {
         base_order.setReceiverPhone(orderShipping.getReceiverPhone());
         base_order.setReceiverEmail(orderShipping.getReceiverEmail());
         orderService.create(base_order);  // 保存订单到数据库
-        System.out.println("用户" + account + "提交订单：" + order);
+        List<CartItem> cartItems = cartService.getCartItems(account.getAid());
+        base_order.setId(orderService.findByOutTradeNo(order.getOut_trade_no()).getId());
+        recordService.recordOrderItem((long) account.getAid(), base_order.getId(), cartItems);  // 记录订单项
+        log.info("用户" + account + "提交订单：" + order);
         cartService.clearCart(account.getAid());  // 清空购物车
         // 发起支付宝支付
         return aliPayService.aliPay(order);

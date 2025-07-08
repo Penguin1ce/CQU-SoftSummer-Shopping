@@ -49,6 +49,11 @@ public class OrderServiceImpl implements OrderService {
     }
 
     @Override
+    public Order findByoutTradeNo(String outTradeNo) {
+        return orderMapper.findByOutTradeNo(outTradeNo);
+    }
+
+    @Override
     public Order findByAidAndId(Integer aid, Long id) {
         return orderMapper.findByAidandid(aid, id);
     }
