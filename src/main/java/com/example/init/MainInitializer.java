@@ -1,5 +1,7 @@
-package com.example.config;
+package com.example.init;
 
+import com.example.config.SecurityConfiguration;
+import com.example.config.WebConfiguration;
 import jakarta.servlet.MultipartConfigElement;
 import jakarta.servlet.ServletRegistration;
 import org.springframework.web.servlet.support.AbstractAnnotationConfigDispatcherServletInitializer;

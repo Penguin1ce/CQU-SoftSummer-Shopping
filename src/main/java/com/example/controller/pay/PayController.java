@@ -1,4 +1,4 @@
-package com.example.controller;
+package com.example.controller.pay;
 
 import com.alipay.api.AlipayApiException;
 import com.alipay.api.internal.util.AlipaySignature;

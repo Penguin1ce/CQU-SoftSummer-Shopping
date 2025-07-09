@@ -1,4 +1,4 @@
-package com.example.controller;
+package com.example.controller.pay;
 
 import com.example.entity.Account;
 import com.example.entity.CartItem;
@@ -6,7 +6,6 @@ import com.example.entity.OrderShipping;
 import com.example.service.CartService;
 import com.example.service.OrderShippingService;
 import com.example.service.UserService;
-import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
