@@ -123,4 +123,8 @@ public class CartController {
         return response;
     }
 
+    @RequestMapping("/ai")
+    public String ai() {
+        return "ai";
+    }
 }
