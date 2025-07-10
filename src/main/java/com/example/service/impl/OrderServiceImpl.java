@@ -1,7 +1,6 @@
 package com.example.service.impl;
 
 import com.example.entity.Order;
-import com.example.entity.OrderShipping;
 import com.example.mapper.OrderMapper;
 import com.example.service.OrderService;
 import lombok.RequiredArgsConstructor;

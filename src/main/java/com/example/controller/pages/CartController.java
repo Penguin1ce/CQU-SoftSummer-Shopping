@@ -4,15 +4,12 @@ import com.alibaba.fastjson2.JSONObject;
 import com.example.entity.Account;
 import com.example.entity.CartItem;
 import com.example.service.CartService;
-import com.example.service.LoginService;
 import com.example.service.UserService;
-import jakarta.servlet.http.HttpSession;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Controller;
-import org.springframework.stereotype.Service;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 

@@ -2,7 +2,6 @@ package com.example.service;
 
 import com.alipay.api.AlipayApiException;
 import com.example.entity.AliPayDTO;
-import com.example.entity.Order;
 
 /**
  * 支付宝支付服务接口

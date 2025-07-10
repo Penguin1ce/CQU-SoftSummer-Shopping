@@ -2,7 +2,6 @@ package com.example.mapper;
 
 import com.example.entity.OrderProductStats;
 import org.apache.ibatis.annotations.*;
-import org.springframework.web.bind.annotation.RequestMapping;
 
 import java.util.List;
 

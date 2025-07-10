@@ -42,7 +42,6 @@ public class DashBoardController {
         int totalUnshippedOrders = orderService.getAllUnshippedCount();
         int totalProducts = productService.getProductCount();
         int totalUsers = userService.getNumberOfUsers();
-        BigDecimal todayIncome = orderService.getTodayIncome(); //getTodayIncome 返回 BigDecimal
         model.addAttribute("totalOrders", totalOrders);
         model.addAttribute("totalUnshippedOrders", totalUnshippedOrders);
         model.addAttribute("totalProducts", totalProducts);
